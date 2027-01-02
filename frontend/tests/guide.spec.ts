@@ -454,6 +454,9 @@ test("detaljerne overtager periodernes plads, uden at kortet flytter sig", async
   await expect(periods).toBeVisible();
   await page.getByRole("main").getByRole("link").first().click();
   await expect(page.getByRole("heading", { name: "Fra registeret" })).toBeVisible();
+  // Det om stedet selv kommer før andre steder.
+  const sections = await page.getByRole("article").getByRole("heading", { level: 2 }).allTextContents();
+  expect(sections.slice(-2)).toEqual(["Fra registeret", "Andre steder tæt på"]);
   await expect(periods).toHaveCount(0);
   await expect(search).toHaveCount(0);
   expect(await map.boundingBox()).toEqual(before);

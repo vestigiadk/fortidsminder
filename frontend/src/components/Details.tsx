@@ -128,10 +128,6 @@ export function Details({ id, onBack, onShow }: { id: number; /** Uden onBack st
           </Box>
         </>}
       </Box>
-      {neighbours.length > 0 && <>
-        <Typography variant="h2" sx={{ px: 2.5, mt: 2.5, mb: 0.5 }}>Andre steder tæt på</Typography>
-        <MonumentList rows={neighbours} />
-      </>}
       <Box sx={{ px: 2.5 }}>
         <Typography variant="h2" sx={{ mt: 3 }}>{m.church ? "Om kirken" : "Fra registeret"}</Typography>
         <Box component="dl" sx={{ mt: 1, mb: 0, display: "grid", gridTemplateColumns: "auto minmax(0, 1fr)", rowGap: 1, columnGap: 2, "& dd": { m: 0 }, "& dt": { color: "text.secondary" }, fontSize: 15 }}>
@@ -141,6 +137,10 @@ export function Details({ id, onBack, onShow }: { id: number; /** Uden onBack st
           {m.church ? "Se kirken på Wikidata" : "Se den officielle registrering"} <ArrowSquareOutIcon size={18} aria-hidden />
         </MuiLink>
       </Box>
+      {neighbours.length > 0 && <>
+        <Typography variant="h2" sx={{ px: 2.5, mt: 2.5, mb: 0.5 }}>Andre steder tæt på</Typography>
+        <MonumentList rows={neighbours} />
+      </>}
       <MessageBar message={message} onClose={() => setMessage(undefined)} />
     </Box>
   );
