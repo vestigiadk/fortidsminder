@@ -1,4 +1,4 @@
-import { Box } from "@mui/material";
+import { Box, Button, ButtonBase, Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle } from "@mui/material";
 import { CarIcon, ToiletIcon } from "@phosphor-icons/react";
 import type { FeatureCollection, Point } from "geojson";
 import { addProtocol, type MapLayerMouseEvent, setWorkerUrl } from "maplibre-gl";
@@ -6,11 +6,12 @@ import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import { useEffect, useMemo, useReducer, useRef, useState } from "react";
 import Map, { AttributionControl, Layer, type MapRef, Marker, NavigationControl, ScaleControl, Source, useMap } from "@vis.gl/react-maplibre";
 import { type Monument, type Points, type Register, registerOf } from "../api/client";
-import { firstHash, denmark, type Position, readView, writeView } from "../geo";
+import { firstHash, denmark, formatDistance, type Position, readView, writeView } from "../geo";
 import { type Spot, useHovered } from "../hovered";
 import { baseLayers, firstName, ground, mapStyle } from "../mapStyle";
 import { KindIcon } from "../kinds";
 import type { LayerId } from "../layers";
+import { directionsLink } from "../maps";
 import { colorOnDark, periodColors, periodColorsOnDark, periodOf } from "../periods";
 import { shapeImage, shapePoints, shapeSize } from "../shapes";
 import { ink, themeColor } from "../theme";
@@ -44,11 +45,14 @@ const registers: Register[] = ["monuments", "buildings", "churches"];
 const scale = (r: number, extra: number) => ["case", marked, (2 * (r + extra)) / shapeSize, (2 * r) / shapeSize] as unknown as number;
 const hitLayers = ["points", "symbols"];
 
+/** Parkering eller toilet ved det valgte sted. */
+export type Facility = Spot & { label: string; distance: number };
+
 type Props = {
   layer: LayerId | undefined;
   points: Points | undefined;
-  selected: (Position & Pick<Monument, "period" | "visit" | "church">) | undefined;
-  spots: Spot[];
+  selected: (Position & Pick<Monument, "name" | "period" | "visit" | "church">) | undefined;
+  spots: Facility[];
   position: Position | undefined;
   /** Knapper og panel ligger oven på kortet. */
   overlaid: boolean;
@@ -92,7 +96,8 @@ export default function MapView({ layer, points, selected, spots, position, over
   // Små prikker er svære at ramme. Vælg det nærmeste punkt inden for en fingerbredde.
   const click = (e: MapLayerMouseEvent) => {
     const map = mapRef.current;
-    if (!map) return;
+    // Knapperne ligger i kortet, så et tryk på dem når også hertil.
+    if (!map || (e.originalEvent.target as Element).closest("button")) return;
     const r = 14;
     const { x, y } = e.point;
     const hits = map.queryRenderedFeatures([[x - r, y - r], [x + r, y + r]], { layers: hitLayers });
@@ -191,15 +196,32 @@ function SpotIcon({ kind, size, color }: { kind: Spot["kind"]; size: number; col
 }
 
 /** Parkering og toiletter ved det valgte fortidsminde. Helt tæt på ville de kun være en klat under cirklen. */
-function FixedSpots({ spots, from }: { spots: Spot[]; from: Position }) {
+function FixedSpots({ spots, from }: { spots: Facility[]; from: Position & { name: string } }) {
   const map = useMovingMap();
+  const [asked, setAsked] = useState<Facility>();
+  const [open, setOpen] = useState(false);
   if (!map) return null;
   const center = map.project([from.lon, from.lat]);
-  return spots.filter((s) => center.dist(map.project([s.lon, s.lat])) > 16).map((s) => (
-    <Marker key={`${s.kind}${s.lon},${s.lat}`} longitude={s.lon} latitude={s.lat} style={{ pointerEvents: "none", zIndex: 3 }}>
-      <Box data-testid="fixed-spot" data-kind={s.kind}><SpotIcon kind={s.kind} size={30} color={quiet} /></Box>
-    </Marker>
-  ));
+  const close = () => setOpen(false);
+  return <>
+    {spots.filter((s) => center.dist(map.project([s.lon, s.lat])) > 16).map((s) => (
+      <Marker key={`${s.kind}${s.lon},${s.lat}`} longitude={s.lon} latitude={s.lat} style={{ zIndex: 3 }}>
+        <ButtonBase data-testid="fixed-spot" data-kind={s.kind} aria-haspopup="dialog" aria-label={`${s.label} ${formatDistance(s.distance)} væk. Find vej`} onClick={() => { setAsked(s); setOpen(true); }}
+          sx={{ width: 44, height: 44, borderRadius: 1.5 }}><SpotIcon kind={s.kind} size={30} color={quiet} /></ButtonBase>
+      </Marker>
+    ))}
+    {/* Det er let at ramme ved et uheld, når man flytter kortet, så spørg, før en anden app åbner. */}
+    {asked && (
+      <Dialog open={open} onClose={close} aria-labelledby="way-title" aria-describedby="way-text">
+        <DialogTitle id="way-title">Vil du finde vej hertil?</DialogTitle>
+        <DialogContent><DialogContentText id="way-text">{asked.label} {formatDistance(asked.distance)} fra {from.name}.</DialogContentText></DialogContent>
+        <DialogActions>
+          <Button onClick={close}>Annullér</Button>
+          <Button variant="contained" onClick={close} {...directionsLink(asked, `${asked.label} ved ${from.name}`)}>Find vej</Button>
+        </DialogActions>
+      </Dialog>
+    )}
+  </>;
 }
 
 /** Det valgte fortidsminde og cirklen om det. HTML som de andre markører, så det kan ligge over dem. */
