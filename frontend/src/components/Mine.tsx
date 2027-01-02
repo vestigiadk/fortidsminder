@@ -1,6 +1,6 @@
-import { Box, Button, Snackbar, ToggleButton, ToggleButtonGroup, Typography } from "@mui/material";
-import { BookmarkSimpleIcon, CheckIcon, type Icon } from "@phosphor-icons/react";
-import { useRef } from "react";
+import { Box, Button, Menu, MenuItem, Snackbar, Typography } from "@mui/material";
+import { BookmarkSimpleIcon, CaretDownIcon, CheckIcon, EyeSlashIcon, type Icon } from "@phosphor-icons/react";
+import { useRef, useState } from "react";
 import { useAccount } from "../account";
 import type { Filters } from "../api/client";
 import { formatCount } from "../geo";
@@ -57,42 +57,45 @@ export function MineButtons({ id, onMessage }: { id: number; onMessage: (message
 }
 
 /**
- * Viser kun de gemte og vælger mellem alle, besøgte og ikke besøgte steder.
+ * Viser kun de gemte og åbner en menu, hvor de besøgte kan vises alene eller skjules.
  * Knapperne kommer først frem, når der er noget at vise.
  */
 export function MineFilter({ chosen, unvisited, onMap = false, onChange }: { chosen: MineKind[]; unvisited: boolean; onMap?: boolean; onChange: (change: Pick<Filters, "mine" | "unvisited">) => void }) {
   const mine = useMine();
+  const [open, setOpen] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
   const saved = chosen.includes("gemt"), visited = chosen.includes("besoegt");
   const rest = chosen.filter((k) => k !== "besoegt");
-  const choices = {
-    all: { label: "Alle", change: { mine: rest, unvisited: false } },
-    visited: { label: filterLabels.besoegt, change: { mine: [...rest, "besoegt" as const], unvisited: false } },
-    unvisited: { label: unvisitedLabel, change: { mine: rest, unvisited: true } },
-  };
-  const edge = onMap ? { border: "2px solid", borderColor: "text.primary" } : undefined;
+  const choices = [
+    { label: "Alle steder", on: !visited && !unvisited, change: { mine: rest, unvisited: false } },
+    { label: filterLabels.besoegt, on: visited && !unvisited, change: { mine: [...rest, "besoegt" as const], unvisited: false } },
+    { label: "Skjul besøgte", on: unvisited, change: { mine: rest, unvisited: true } },
+  ];
+  const active = visited || unvisited;
+  const look = (on: boolean) => ({ flex: onMap ? undefined : "1 0 auto", whiteSpace: "nowrap", bgcolor: on ? undefined : "background.raised", ...(onMap && { height: 44, px: 1.5, border: "2px solid", borderColor: "text.primary", "&:hover": { bgcolor: on ? undefined : "background.hover" } }) });
+  const count = (kind: MineKind) => <Typography component="span" variant="body2" sx={{ ml: onMap ? 0 : "auto", pl: 1 }}>{formatCount(countOf(mine, kind))}</Typography>;
   return <>
     {(saved || countOf(mine, "gemt") > 0) && (
       <Button variant={saved ? "contained" : "outlined"} aria-pressed={saved} onClick={() => onChange({ mine: saved ? chosen.filter((k) => k !== "gemt") : [...chosen, "gemt"], unvisited })}
-        startIcon={<MineIcon kind="gemt" size={20} on={saved} />}
-        sx={{ flex: onMap ? undefined : "1 0 100%", whiteSpace: "nowrap", bgcolor: saved ? undefined : "background.raised", ...(onMap && { height: 44, px: 1.5, ...edge, "&:hover": { bgcolor: saved ? undefined : "background.hover" } }) }}>
-        {filterLabels.gemt}
-        <Typography component="span" variant="body2" sx={{ ml: onMap ? 0 : "auto", pl: 1 }}>{formatCount(countOf(mine, "gemt"))}</Typography>
+        startIcon={<MineIcon kind="gemt" size={20} on={saved} />} sx={look(saved)}>
+        {filterLabels.gemt}{count("gemt")}
       </Button>
     )}
-    {(visited || unvisited || countOf(mine, "besoegt") > 0) && (
-      <ToggleButtonGroup exclusive aria-label="Besøgte steder" value={unvisited ? "unvisited" : visited ? "visited" : "all"}
-        onChange={(_, value: keyof typeof choices | null) => { if (value) onChange(choices[value].change); }}
-        sx={{ flex: onMap ? undefined : "1 0 100%", bgcolor: "background.raised", borderRadius: 1, ...edge }}>
-        {Object.entries(choices).map(([value, { label }]) => (
-          <ToggleButton key={value} value={value}
-            sx={{ flex: "1 0 auto", minHeight: onMap ? 40 : 44, py: 0, px: 1, whiteSpace: "nowrap", color: "text.primary", fontSize: "0.875rem", ...(onMap ? { borderWidth: "0 1px", "&:first-of-type": { borderLeft: 0, borderRadius: "4px 0 0 4px" }, "&:last-of-type": { borderRight: 0, borderRadius: "0 4px 4px 0" } } : { borderColor: "primary.main" }),
-              "&.Mui-selected, &.Mui-selected:hover": { bgcolor: "primary.main", color: "primary.contrastText" } }}>
-            {label}
-            {value === "visited" && <Box component="span" sx={{ pl: 0.75, fontWeight: 400 }}>{formatCount(countOf(mine, "besoegt"))}</Box>}
-          </ToggleButton>
+    {(active || countOf(mine, "besoegt") > 0) && <>
+      <Button ref={button} variant={active ? "contained" : "outlined"} aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(true)}
+        startIcon={unvisited ? <EyeSlashIcon size={20} aria-hidden /> : <MineIcon kind="besoegt" size={20} on={visited} />} endIcon={<CaretDownIcon size={16} aria-hidden />} sx={look(active)}>
+        {unvisited ? unvisitedLabel : visited ? filterLabels.besoegt : <>{mineLabels.besoegt}{count("besoegt")}</>}
+      </Button>
+      <Menu open={open} anchorEl={button.current} onClose={() => setOpen(false)} anchorOrigin={{ vertical: "bottom", horizontal: "left" }}
+        slotProps={{ list: { "aria-label": "Besøgte steder" }, paper: { sx: { mt: 0.75, border: "2px solid", borderColor: "text.primary" } } }}>
+        {choices.map(({ label, on, change }) => (
+          <MenuItem key={label} role="menuitemradio" aria-checked={on} selected={on} onClick={() => { setOpen(false); onChange(change); }} sx={{ gap: 2, minHeight: 44 }}>
+            <Typography component="span" sx={{ flex: 1, fontWeight: 600 }}>{label}</Typography>
+            <CheckIcon size={20} aria-hidden style={{ visibility: on ? "visible" : "hidden" }} />
+          </MenuItem>
         ))}
-      </ToggleButtonGroup>
-    )}
+      </Menu>
+    </>}
   </>;
 }
 

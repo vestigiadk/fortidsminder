@@ -751,7 +751,8 @@ test("et fortidsminde kan gemmes og mærkes som besøgt, og det huskes", async (
   await page.getByRole("button", { name: "Gemt 1" }).click();
   await expect(page).toHaveURL(/mine=gemt.*#14\.0\/56\.2/);
   await expect(page.getByText("1 gemt sted", { exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Besøgte 1" }).click();
+  await page.getByRole("button", { name: "Besøgt 1" }).click();
+  await page.getByRole("menuitemradio", { name: "Kun besøgte" }).click();
   await expect(page.getByText("2 gemte eller besøgte steder")).toBeVisible();
   const rows = page.getByRole("main").getByRole("listitem");
   await expect(rows).toHaveCount(2);
@@ -788,19 +789,22 @@ test("besøgte steder kan vises alene, skjules og vises igen", async ({ page }) 
   await marks(page, [3, 5], [5, 8]);
   const { seen } = await start(page, "/?mine=besoegt#6/56/10.5", neighbours); // Alle steder er på kortet.
   await expand(page);
-  const choice = (name: string) => page.getByRole("group", { name: "Besøgte steder" }).getByRole("button", { name, exact: true });
+  const button = (name: string) => page.getByRole("button", { name, exact: true });
+  const choice = (name: string) => page.getByRole("menuitemradio", { name });
   const rows = page.getByRole("main").getByRole("listitem");
   await expect(rows).toHaveCount(2);
   const before = seen.length;
-  await expect(choice("Besøgte 2")).toHaveAttribute("aria-pressed", "true");
-  // Endnu et tryk på det samme ændrer ikke noget.
-  await choice("Besøgte 2").click();
-  await expect(choice("Besøgte 2")).toHaveAttribute("aria-pressed", "true");
+  // Menuen viser alle tre muligheder, og hvad der er valgt. Et tryk på knappen ændrer ikke noget i sig selv.
+  await button("Kun besøgte").click();
+  await expect(page.getByRole("menuitemradio")).toHaveText(["Alle steder", "Kun besøgte", "Skjul besøgte"]);
+  await expect(choice("Kun besøgte")).toHaveAttribute("aria-checked", "true");
+  await accessible(page, "region"); // En åben menu ligger uden for sidens områder.
+  await page.keyboard.press("Escape");
   await expect(rows).toHaveCount(2);
-  await choice("Ikke besøgte").click();
+  await button("Kun besøgte").click();
+  await choice("Skjul besøgte").click();
   await expect(page).toHaveURL(/skjul=besoegt/);
-  await expect(choice("Ikke besøgte")).toHaveAttribute("aria-pressed", "true");
-  await expect(choice("Besøgte 2")).toHaveAttribute("aria-pressed", "false");
+  await expect(button("Besøgte skjult")).toBeVisible();
   await expect(page.getByText("7 steder på kortet")).toBeVisible();
   await expect(rows.getByText("Kalø")).toHaveCount(0);
   await expect(rows.first()).toContainText("Barkær"); // Samme rækkefølge som fra serveren.
@@ -815,10 +819,12 @@ test("besøgte steder kan vises alene, skjules og vises igen", async ({ page }) 
   await expect(page.getByText("1 gemt sted", { exact: true })).toBeVisible();
   await expect(rows).toHaveCount(1);
   await expect(rows).toContainText("Poskær Stenhus");
-  await choice("Alle").click();
+  await button("Besøgte skjult").click();
+  await choice("Alle steder").click();
   await expect(page).not.toHaveURL(/skjul=/);
-  await expect(choice("Alle")).toHaveAttribute("aria-pressed", "true");
-  await choice("Besøgte 2").click();
+  await button("Besøgt 2").click();
+  await expect(choice("Alle steder")).toHaveAttribute("aria-checked", "true");
+  await choice("Kun besøgte").click();
   await expect(page).toHaveURL(/mine=gemt&mine=besoegt/);
 });
 
@@ -847,7 +853,7 @@ test("guiden foreslår at markere et sted som besøgt, når man har været der l
   await question(page).getByRole("button", { name: "Markér som besøgt" }).click();
   await expect(question(page)).toHaveCount(0);
   await expect(page.getByText("fjernet fra dine gemte steder")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Besøgte 1" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Besøgt 1" })).toBeVisible();
   await expect(page.getByRole("button", { name: /^Gemt/ })).toHaveCount(0);
   // Fortryder man, bliver man ikke spurgt igen.
   await page.getByRole("button", { name: "Fortryd" }).click();
