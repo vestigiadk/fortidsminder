@@ -26,9 +26,9 @@
 	<true/>
 	<!-- Appen beder aldrig om altid at kende placeringen, men Apple kræver teksten, fordi modulet til placering kan. -->
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>Din placering bruges til at vise fortidsminder i nærheden af dig og foreslå at markere dem som besøgt. Den præcise position bliver på din telefon.</string>
+	<string>Din placering bruges til at vise fortidsminder i nærheden af dig, også i appens widget, og foreslå at markere dem som besøgt. Den præcise position bliver på din telefon.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Din placering bruges til at vise fortidsminder i nærheden af dig og foreslå at markere dem som besøgt. Den præcise position bliver på din telefon.</string>
+	<string>Din placering bruges til at vise fortidsminder i nærheden af dig, også i appens widget, og foreslå at markere dem som besøgt. Den præcise position bliver på din telefon.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

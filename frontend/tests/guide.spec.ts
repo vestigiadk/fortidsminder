@@ -989,6 +989,21 @@ test("appen foreslår også steder, når den har adgang til placeringen", async 
   await expect(question(page)).toContainText("Poskær Stenhus");
 });
 
+test("appens widget får de gemte og besøgte steder", async ({ page }) => {
+  await page.addInitScript(() => {
+    const sent: unknown[] = [];
+    const Widget = { mark: async (ids: unknown) => { sent.push(ids); } };
+    Object.assign(window, { sent, Capacitor: { isNativePlatform: () => true, Plugins: { Widget } } });
+  });
+  await start(page, "/fortidsminde/1");
+  const last = () => page.evaluate(() => (window as unknown as { sent: unknown[] }).sent.at(-1));
+  expect(await last()).toEqual({ gemt: [], besoegt: [] });
+  await page.getByRole("button", { name: "Gem", exact: true }).click();
+  await expect.poll(last).toEqual({ gemt: [1], besoegt: [] });
+  await page.getByRole("button", { name: "Besøgt", exact: true }).click();
+  await expect.poll(last).toEqual({ gemt: [], besoegt: [1] });
+});
+
 test("knapperne til egne steder er skjult, indtil der er nogen", async ({ page }) => {
   await start(page);
   await expect(page.getByRole("button", { name: /I nærheden/ })).toBeVisible();

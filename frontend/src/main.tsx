@@ -11,6 +11,7 @@ import { App } from "./App";
 import { Boundary } from "./components/Boundary";
 import { startOffline } from "./offline";
 import { theme } from "./theme";
+import { startWidget } from "./widget";
 
 const queries = new QueryClient({
   defaultOptions: {
@@ -20,6 +21,7 @@ const queries = new QueryClient({
 });
 
 startOffline();
+startWidget();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

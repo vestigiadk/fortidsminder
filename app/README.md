@@ -2,6 +2,13 @@
 
 En tynd skal om [findfortiden.dk](https://findfortiden.dk/), lavet med [Capacitor](https://capacitorjs.com/). Ændringer på siden slår igennem i appen uden en ny udgave. Brug uden net ligger i sidens egen service worker (`frontend/src/sw.js`).
 
+## Widget
+
+iPhone-appen har en widget med de nærmeste steder, man ikke har besøgt (`ios/App/Widget`, kræver iOS 17). Den er skrevet i Swift, så ændringer i den kræver en ny udgave.
+
+Appen og widgetten deler et lager på telefonen, App Group `group.dk.vestigia.findfortiden` (`ios/App/Shared/Places.swift`). Appen henter stederne fra findfortiden.dk, når den åbnes, højst én gang om ugen, og siden giver den de gemte og besøgte steder (`frontend/src/widget.ts`). Widgetten regner selv afstandene ud, så placeringen forlader ikke telefonen.
+
+
 GitHub bygger Android- og iPhone-appen, når noget her ændres (`.github/workflows/app.yml`), og prøver dem i en emulator og en simulator. Prøveudgaven til Android ligger som `find-fortiden-android` under kørslen. Den er signeret med en tilfældig nøgle, så fjern den gamle fra telefonen, før du installerer en ny.
 
 Med Java 21 og Android SDK kan den også bygges selv:

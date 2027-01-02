@@ -27,6 +27,12 @@ jobs:
       # Signeres først, når den sendes. Ellers beder Xcode om en udviklerprofil, og den kræver en tilmeldt telefon.
       - name: Pak appen
         run: xcodebuild archive -quiet -project ios/App/App.xcodeproj -scheme App -destination generic/platform=iOS -archivePath "$RUNNER_TEMP/app.xcarchive" CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION=${{ github.run_number }}
+      # En usigneret pakke har ingen rettigheder med, og så ville appen og widgetten miste deres fælles lager, når den sendes.
+      - name: Læg rettighederne i pakken
+        run: |
+          app="$RUNNER_TEMP/app.xcarchive/Products/Applications/App.app"
+          codesign --force --sign - --entitlements ios/App/Widget/Widget.entitlements "$app/PlugIns/Widget.appex"
+          codesign --force --sign - --entitlements ios/App/App/App.entitlements "$app"
       - name: Signér og send
         env:
           ASC_KEY: ${{ secrets.ASC_KEY }}
@@ -36,5 +42,15 @@ jobs:
           key="$RUNNER_TEMP/asc.p8"
           trap 'rm -f "$key"' EXIT
           (umask 077 && printf '%s\n' "$ASC_KEY" > "$key")
-          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/app.xcarchive" -exportPath "$RUNNER_TEMP/ud" -exportOptionsPlist ios/testflight.plist \
-            -allowProvisioningUpdates -authenticationKeyPath "$key" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+          pak() {
+            xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/app.xcarchive" -exportPath "$RUNNER_TEMP/$1" -exportOptionsPlist "$2" \
+              -allowProvisioningUpdates -authenticationKeyPath "$key" -authenticationKeyID "$ASC_KEY_ID" -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+          }
+          # Pak den først ud her, og se, at det fælles lager er med. Ellers ville widgetten bare være tom.
+          plutil -replace destination -string export -o "$RUNNER_TEMP/proev.plist" ios/testflight.plist
+          pak proev "$RUNNER_TEMP/proev.plist"
+          unzip -q "$RUNNER_TEMP"/proev/*.ipa -d "$RUNNER_TEMP/ipa"
+          for b in "$RUNNER_TEMP"/ipa/Payload/App.app "$RUNNER_TEMP"/ipa/Payload/App.app/PlugIns/Widget.appex; do
+            codesign -d --entitlements - --xml "$b" | grep -q group.dk.vestigia.findfortiden || { echo "Det fælles lager mangler i $b"; exit 1; }
+          done
+          pak ud ios/testflight.plist

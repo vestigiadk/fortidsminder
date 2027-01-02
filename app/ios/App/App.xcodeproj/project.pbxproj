@@ -19,6 +19,17 @@
 		9575E849302683D7004C1ED7 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9575E848302683D5004C1ED7 /* SceneDelegate.swift */; };
 		985542C455EF412A44CD269F /* OfflineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5377602A102F0C4624B43E3 /* OfflineTests.swift */; };
 		B8110D679534A446C5E167C8 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 40290787EAB0E203C7E17869 /* Foundation.framework */; };
+		F1DF0217000000000000000B /* Places.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1DF02170000000000000001 /* Places.swift */; };
+		F1DF0217000000000000000C /* WidgetPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1DF02170000000000000002 /* WidgetPlugin.swift */; };
+		F1DF0217000000000000000D /* Places.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1DF02170000000000000001 /* Places.swift */; };
+		F1DF0217000000000000000E /* Glyph.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1DF02170000000000000004 /* Glyph.swift */; };
+		F1DF0217000000000000000F /* NearbyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1DF02170000000000000005 /* NearbyView.swift */; };
+		F1DF02170000000000000010 /* WidgetTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1DF02170000000000000009 /* WidgetTests.swift */; };
+		F1DF02170000000000000011 /* Places.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1DF02170000000000000001 /* Places.swift */; };
+		F1DF02170000000000000012 /* Glyph.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1DF02170000000000000004 /* Glyph.swift */; };
+		F1DF02170000000000000013 /* NearbyView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1DF02170000000000000005 /* NearbyView.swift */; };
+		F1DF02170000000000000014 /* FindFortidenWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1DF02170000000000000006 /* FindFortidenWidget.swift */; };
+		F1DF02170000000000000021 /* Widget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = F1DF0217000000000000000A /* Widget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -29,7 +40,28 @@
 			remoteGlobalIDString = 504EC3031FED79650016851F;
 			remoteInfo = App;
 		};
+		F1DF0217000000000000001B /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F1DF02170000000000000015;
+			remoteInfo = Widget;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		F1DF02170000000000000019 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				F1DF02170000000000000021 /* Widget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		2FAD9762203C412B000D30F8 /* config.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = config.xml; sourceTree = "<group>"; };
@@ -46,6 +78,16 @@
 		9575E846302683BC004C1ED7 /* CapacitorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CapacitorView.swift; sourceTree = "<group>"; };
 		9575E848302683D5004C1ED7 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
 		E5377602A102F0C4624B43E3 /* OfflineTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OfflineTests.swift; sourceTree = "<group>"; };
+		F1DF02170000000000000001 /* Places.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Places.swift; sourceTree = "<group>"; };
+		F1DF02170000000000000002 /* WidgetPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetPlugin.swift; sourceTree = "<group>"; };
+		F1DF02170000000000000003 /* App.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = App.entitlements; sourceTree = "<group>"; };
+		F1DF02170000000000000004 /* Glyph.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Glyph.swift; sourceTree = "<group>"; };
+		F1DF02170000000000000005 /* NearbyView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NearbyView.swift; sourceTree = "<group>"; };
+		F1DF02170000000000000006 /* FindFortidenWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FindFortidenWidget.swift; sourceTree = "<group>"; };
+		F1DF02170000000000000007 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		F1DF02170000000000000008 /* Widget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Widget.entitlements; sourceTree = "<group>"; };
+		F1DF02170000000000000009 /* WidgetTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetTests.swift; sourceTree = "<group>"; };
+		F1DF0217000000000000000A /* Widget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = Widget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -65,12 +107,21 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F1DF02170000000000000017 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		504EC2FB1FED79650016851F = {
 			isa = PBXGroup;
 			children = (
+				F1DF02170000000000000020 /* Shared */,
+				F1DF0217000000000000001F /* Widget */,
 				504EC3061FED79650016851F /* App */,
 				504EC3051FED79650016851F /* Products */,
 				8BA0E19A7729C6BD440D32A1 /* Frameworks */,
@@ -81,6 +132,10 @@
 		504EC3051FED79650016851F /* Products */ = {
 			isa = PBXGroup;
 			children = (
+				F1DF02170000000000000009 /* WidgetTests.swift */,
+				F1DF02170000000000000002 /* WidgetPlugin.swift */,
+				F1DF02170000000000000003 /* App.entitlements */,
+				F1DF0217000000000000000A /* Widget.appex */,
 				504EC3041FED79650016851F /* App.app */,
 				6CF36F8F4EDB991DBF29FC71 /* AppTests.xctest */,
 			);
@@ -129,6 +184,26 @@
 			name = iOS;
 			sourceTree = "<group>";
 		};
+		F1DF02170000000000000020 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				F1DF02170000000000000001 /* Places.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		F1DF0217000000000000001F /* Widget */ = {
+			isa = PBXGroup;
+			children = (
+				F1DF02170000000000000006 /* FindFortidenWidget.swift */,
+				F1DF02170000000000000005 /* NearbyView.swift */,
+				F1DF02170000000000000004 /* Glyph.swift */,
+				F1DF02170000000000000007 /* Info.plist */,
+				F1DF02170000000000000008 /* Widget.entitlements */,
+			);
+			path = Widget;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -157,10 +232,12 @@
 				504EC3001FED79650016851F /* Sources */,
 				504EC3011FED79650016851F /* Frameworks */,
 				504EC3021FED79650016851F /* Resources */,
+				F1DF02170000000000000019 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				F1DF0217000000000000001A /* PBXTargetDependency */,
 			);
 			name = App;
 			packageProductDependencies = (
@@ -169,6 +246,23 @@
 			productName = App;
 			productReference = 504EC3041FED79650016851F /* App.app */;
 			productType = "com.apple.product-type.application";
+		};
+		F1DF02170000000000000015 /* Widget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F1DF0217000000000000001C /* Build configuration list for PBXNativeTarget "Widget" */;
+			buildPhases = (
+				F1DF02170000000000000016 /* Sources */,
+				F1DF02170000000000000017 /* Frameworks */,
+				F1DF02170000000000000018 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Widget;
+			productName = Widget;
+			productReference = F1DF0217000000000000000A /* Widget.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -204,6 +298,7 @@
 			targets = (
 				504EC3031FED79650016851F /* App */,
 				3FAD57A296F73073D74820F5 /* AppTests */,
+				F1DF02170000000000000015 /* Widget */,
 			);
 		};
 /* End PBXProject section */
@@ -213,6 +308,12 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F1DF0217000000000000000D /* Places.swift in Sources */,
+				F1DF0217000000000000000E /* Glyph.swift in Sources */,
+				F1DF0217000000000000000F /* NearbyView.swift in Sources */,
+				F1DF02170000000000000010 /* WidgetTests.swift in Sources */,
+				F1DF0217000000000000000B /* Places.swift in Sources */,
+				F1DF0217000000000000000C /* WidgetPlugin.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -225,6 +326,13 @@
 				504EC30F1FED79650016851F /* Assets.xcassets in Resources */,
 				50379B232058CBB4000EE86E /* capacitor.config.json in Resources */,
 				2FAD9763203C412B000D30F8 /* config.xml in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F1DF02170000000000000018 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -250,6 +358,17 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F1DF02170000000000000016 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F1DF02170000000000000011 /* Places.swift in Sources */,
+				F1DF02170000000000000012 /* Glyph.swift in Sources */,
+				F1DF02170000000000000013 /* NearbyView.swift in Sources */,
+				F1DF02170000000000000014 /* FindFortidenWidget.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -258,6 +377,11 @@
 			name = App;
 			target = 504EC3031FED79650016851F /* App */;
 			targetProxy = 05238B6F8DC9E1961A27C2CB /* PBXContainerItemProxy */;
+		};
+		F1DF0217000000000000001A /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F1DF02170000000000000015 /* Widget */;
+			targetProxy = F1DF0217000000000000001B /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -385,6 +509,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = NW48ML3CUF;
@@ -408,6 +533,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = App/App.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = NW48ML3CUF;
@@ -434,7 +560,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = NW48ML3CUF;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				PRODUCT_BUNDLE_IDENTIFIER = dk.vestigia.findfortiden.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -453,7 +579,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = NW48ML3CUF;
 				GENERATE_INFOPLIST_FILE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				PRODUCT_BUNDLE_IDENTIFIER = dk.vestigia.findfortiden.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
@@ -462,6 +588,54 @@
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/App.app/App";
 			};
 			name = Debug;
+		};
+		F1DF0217000000000000001D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Widget/Widget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = NW48ML3CUF;
+				INFOPLIST_FILE = Widget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dk.vestigia.findfortiden.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F1DF0217000000000000001E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = Widget/Widget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = NW48ML3CUF;
+				INFOPLIST_FILE = Widget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dk.vestigia.findfortiden.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
 		};
 /* End XCBuildConfiguration section */
 
@@ -489,6 +663,15 @@
 			buildConfigurations = (
 				504EC3171FED79650016851F /* Debug */,
 				504EC3181FED79650016851F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F1DF0217000000000000001C /* Build configuration list for PBXNativeTarget "Widget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F1DF0217000000000000001D /* Debug */,
+				F1DF0217000000000000001E /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
