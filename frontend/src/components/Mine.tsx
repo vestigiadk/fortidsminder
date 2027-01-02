@@ -1,11 +1,11 @@
-import { Box, Button, Snackbar, Typography } from "@mui/material";
-import { BookmarkSimpleIcon, CheckIcon, EyeSlashIcon, type Icon } from "@phosphor-icons/react";
+import { Box, Button, Snackbar, ToggleButton, ToggleButtonGroup, Typography } from "@mui/material";
+import { BookmarkSimpleIcon, CheckIcon, type Icon } from "@phosphor-icons/react";
 import { useRef } from "react";
 import { useAccount } from "../account";
 import type { Filters } from "../api/client";
 import { formatCount } from "../geo";
 import { isApp } from "../offline";
-import { countOf, type MineKind, mineKinds, mineLabels, toggleMine, unvisitedLabel, useMine } from "../mine";
+import { countOf, filterLabels, type MineKind, mineKinds, mineLabels, toggleMine, unvisitedLabel, useMine } from "../mine";
 
 const icons: Record<MineKind, Icon> = { gemt: BookmarkSimpleIcon, besoegt: CheckIcon };
 
@@ -57,29 +57,43 @@ export function MineButtons({ id, onMessage }: { id: number; onMessage: (message
 }
 
 /**
- * Viser kun de gemte eller besøgte. Besøgt har et trin mere, som skjuler de besøgte i stedet.
+ * Viser kun de gemte og vælger mellem alle, besøgte og ikke besøgte steder.
  * Knapperne kommer først frem, når der er noget at vise.
  */
 export function MineFilter({ chosen, unvisited, onMap = false, onChange }: { chosen: MineKind[]; unvisited: boolean; onMap?: boolean; onChange: (change: Pick<Filters, "mine" | "unvisited">) => void }) {
   const mine = useMine();
-  const shown = mineKinds.filter((k) => countOf(mine, k) || chosen.includes(k) || (k === "besoegt" && unvisited));
-  return shown.map((kind) => {
-    const only = chosen.includes(kind);
-    const without = kind === "besoegt" && unvisited;
-    const on = only || without;
-    const rest = chosen.filter((k) => k !== kind);
-    const next = kind === "gemt" ? { mine: only ? rest : [...chosen, kind], unvisited }
-      : { mine: only || without ? rest : [...chosen, kind], unvisited: only };
-    const title = kind === "gemt" ? undefined : without ? "Vis også besøgte" : only ? "Skjul besøgte" : "Vis kun besøgte";
-    return (
-      <Button key={kind} variant={on ? "contained" : "outlined"} aria-pressed={on} title={title} onClick={() => onChange(next)}
-        startIcon={without ? <EyeSlashIcon size={20} aria-hidden /> : <MineIcon kind={kind} size={20} on={on} />}
-        sx={{ flex: onMap ? undefined : 1, whiteSpace: "nowrap", bgcolor: on ? undefined : "background.raised", ...(onMap && { height: 44, px: 1.5, border: "2px solid", borderColor: "text.primary", "&:hover": { bgcolor: on ? undefined : "background.hover" } }) }}>
-        {without ? unvisitedLabel : mineLabels[kind]}
-        {!without && <Typography component="span" variant="body2" sx={{ ml: onMap ? 0 : "auto", pl: 1 }}>{formatCount(countOf(mine, kind))}</Typography>}
+  const saved = chosen.includes("gemt"), visited = chosen.includes("besoegt");
+  const rest = chosen.filter((k) => k !== "besoegt");
+  const choices = {
+    all: { label: "Alle", change: { mine: rest, unvisited: false } },
+    visited: { label: filterLabels.besoegt, change: { mine: [...rest, "besoegt" as const], unvisited: false } },
+    unvisited: { label: unvisitedLabel, change: { mine: rest, unvisited: true } },
+  };
+  const edge = onMap ? { border: "2px solid", borderColor: "text.primary" } : undefined;
+  return <>
+    {(saved || countOf(mine, "gemt") > 0) && (
+      <Button variant={saved ? "contained" : "outlined"} aria-pressed={saved} onClick={() => onChange({ mine: saved ? chosen.filter((k) => k !== "gemt") : [...chosen, "gemt"], unvisited })}
+        startIcon={<MineIcon kind="gemt" size={20} on={saved} />}
+        sx={{ flex: onMap ? undefined : "1 0 100%", whiteSpace: "nowrap", bgcolor: saved ? undefined : "background.raised", ...(onMap && { height: 44, px: 1.5, ...edge, "&:hover": { bgcolor: saved ? undefined : "background.hover" } }) }}>
+        {filterLabels.gemt}
+        <Typography component="span" variant="body2" sx={{ ml: onMap ? 0 : "auto", pl: 1 }}>{formatCount(countOf(mine, "gemt"))}</Typography>
       </Button>
-    );
-  });
+    )}
+    {(visited || unvisited || countOf(mine, "besoegt") > 0) && (
+      <ToggleButtonGroup exclusive aria-label="Besøgte steder" value={unvisited ? "unvisited" : visited ? "visited" : "all"}
+        onChange={(_, value: keyof typeof choices | null) => { if (value) onChange(choices[value].change); }}
+        sx={{ flex: onMap ? undefined : "1 0 100%", bgcolor: "background.raised", borderRadius: 1, ...edge }}>
+        {Object.entries(choices).map(([value, { label }]) => (
+          <ToggleButton key={value} value={value}
+            sx={{ flex: "1 0 auto", minHeight: onMap ? 40 : 44, py: 0, px: 1, whiteSpace: "nowrap", color: "text.primary", fontSize: "0.875rem", ...(onMap ? { borderWidth: "0 1px", "&:first-of-type": { borderLeft: 0, borderRadius: "4px 0 0 4px" }, "&:last-of-type": { borderRight: 0, borderRadius: "0 4px 4px 0" } } : { borderColor: "primary.main" }),
+              "&.Mui-selected, &.Mui-selected:hover": { bgcolor: "primary.main", color: "primary.contrastText" } }}>
+            {label}
+            {value === "visited" && <Box component="span" sx={{ pl: 0.75, fontWeight: 400 }}>{formatCount(countOf(mine, "besoegt"))}</Box>}
+          </ToggleButton>
+        ))}
+      </ToggleButtonGroup>
+    )}
+  </>;
 }
 
 /** Mærkerne på en linje i listen. */

@@ -436,7 +436,7 @@ export function App() {
       <SearchField value={q} onChange={setQuery} onPlace={goTo} />
       {filterBar}
       {isNarrow ? <Box sx={{ display: "flex", gap: 1 }}>{periodButton}{worthButton}</Box> : worthButton}
-      <Box sx={{ display: "flex", gap: 1, "&:empty": { display: "none" } }}>{mineFilter}</Box>
+      <Box sx={{ display: "flex", flexWrap: "wrap", gap: 1.25, "&:empty": { display: "none" } }}>{mineFilter}</Box>
     </Box>
     {listHeader}
   </>;
@@ -521,7 +521,7 @@ export function App() {
           {/* Filtrene hører til listen. Ved et fortidsminde ville de lukke det igen. */}
           {isList && periodButton}
           {isList && worthButton}
-          {!isDetails && <Box sx={{ width: "100%", display: "flex", gap: 1, "&&": { pointerEvents: "none" }, "& > *": { pointerEvents: "auto" } }}>{mineFilter}</Box>}
+          {!isDetails && <Box component="section" aria-label="Gemt og besøgt" sx={{ width: "100%", display: "flex", flexWrap: "wrap", gap: 1, "&&": { pointerEvents: "none" }, "& > *": { pointerEvents: "auto" } }}>{mineFilter}</Box>}
         </Box>
         <Sheet snap={snap} onSnap={setSnap} peek={peek} onPeek={setPeek} scroller={scroller} header={isList ? <section aria-label="Filtre"><Box sx={{ px: 2.5 }}>{filterBar}</Box>{listHeader}</section> : detailsHeader}>
           {content}

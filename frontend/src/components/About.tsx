@@ -68,7 +68,7 @@ export function About({ onBack }: { onBack: () => void }) {
           Du kan gemme fortidsminder, du er særligt interesseret i, eller markere dem, du allerede har besøgt. Når du markerer et gemt sted som besøgt, bliver det fjernet fra dine gemte steder. Vil du tilbage en anden gang, kan du gemme det igen.
         </Typography>
         <Typography>
-          Knappen »Besøgt« ved filtrene viser først kun de steder, du har besøgt. Klikker du igen, skjuler den dem i stedet, og et tredje klik viser alle steder.
+          Når du har markeret et sted som besøgt, kan du ved filtrene vælge mellem »Alle«, »Besøgte« og »Ikke besøgte«.
         </Typography>
         <Typography>
           Hvis du benytter denne funktion uden at logge ind, vil dine markeringer kun blive husket i den browser, du bruger. Listen sendes ikke til vores server og følger ikke med til dine andre enheder. Den forsvinder, hvis du sletter browserens data, eller hvis der går lang tid, uden at du bruger guiden.

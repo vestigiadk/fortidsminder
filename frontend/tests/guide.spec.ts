@@ -748,7 +748,7 @@ test("et fortidsminde kan gemmes og mærkes som besøgt, og det huskes", async (
   await page.getByRole("button", { name: "Gemt 1" }).click();
   await expect(page).toHaveURL(/mine=gemt.*#14\.0\/56\.2/);
   await expect(page.getByText("1 gemt sted", { exact: true })).toBeVisible();
-  await page.getByRole("button", { name: "Besøgt 1" }).click();
+  await page.getByRole("button", { name: "Besøgte 1" }).click();
   await expect(page.getByText("2 gemte eller besøgte steder")).toBeVisible();
   const rows = page.getByRole("main").getByRole("listitem");
   await expect(rows).toHaveCount(2);
@@ -785,13 +785,19 @@ test("besøgte steder kan vises alene, skjules og vises igen", async ({ page }) 
   await marks(page, [3, 5], [5, 8]);
   const { seen } = await start(page, "/?mine=besoegt#6/56/10.5", neighbours); // Alle steder er på kortet.
   await expand(page);
-  const visited = page.getByRole("button", { name: /^(Besøgt \d|Ikke besøgt)/ });
+  const choice = (name: string) => page.getByRole("group", { name: "Besøgte steder" }).getByRole("button", { name, exact: true });
   const rows = page.getByRole("main").getByRole("listitem");
   await expect(rows).toHaveCount(2);
   const before = seen.length;
-  await visited.click();
+  await expect(choice("Besøgte 2")).toHaveAttribute("aria-pressed", "true");
+  // Endnu et tryk på det samme ændrer ikke noget.
+  await choice("Besøgte 2").click();
+  await expect(choice("Besøgte 2")).toHaveAttribute("aria-pressed", "true");
+  await expect(rows).toHaveCount(2);
+  await choice("Ikke besøgte").click();
   await expect(page).toHaveURL(/skjul=besoegt/);
-  await expect(visited).toHaveText("Ikke besøgt");
+  await expect(choice("Ikke besøgte")).toHaveAttribute("aria-pressed", "true");
+  await expect(choice("Besøgte 2")).toHaveAttribute("aria-pressed", "false");
   await expect(page.getByText("7 steder på kortet")).toBeVisible();
   await expect(rows.getByText("Kalø")).toHaveCount(0);
   await expect(rows.first()).toContainText("Barkær"); // Samme rækkefølge som fra serveren.
@@ -806,10 +812,10 @@ test("besøgte steder kan vises alene, skjules og vises igen", async ({ page }) 
   await expect(page.getByText("1 gemt sted", { exact: true })).toBeVisible();
   await expect(rows).toHaveCount(1);
   await expect(rows).toContainText("Poskær Stenhus");
-  await visited.click();
+  await choice("Alle").click();
   await expect(page).not.toHaveURL(/skjul=/);
-  await expect(visited).toHaveAttribute("aria-pressed", "false");
-  await visited.click();
+  await expect(choice("Alle")).toHaveAttribute("aria-pressed", "true");
+  await choice("Besøgte 2").click();
   await expect(page).toHaveURL(/mine=gemt&mine=besoegt/);
 });
 
@@ -838,7 +844,7 @@ test("guiden foreslår at markere et sted som besøgt, når man har været der l
   await question(page).getByRole("button", { name: "Markér som besøgt" }).click();
   await expect(question(page)).toHaveCount(0);
   await expect(page.getByText("fjernet fra dine gemte steder")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Besøgt 1" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Besøgte 1" })).toBeVisible();
   await expect(page.getByRole("button", { name: /^Gemt/ })).toHaveCount(0);
   // Fortryder man, bliver man ikke spurgt igen.
   await page.getByRole("button", { name: "Fortryd" }).click();
