@@ -35,10 +35,10 @@ export const buildings: Monument[] = [
   { id: 1000000002, name: "Ryomgård", type: "Herregård", dating: "Ældste del opført 1520", period: "Middelalder", lon: 10.5, lat: 56.38, visit: "outside" },
 ];
 
-/** En kirke med usikker datering og en uden. */
+/** To kirker. De har ikke noget byggeår. */
 export const churches: Monument[] = [
-  { id: 1500000001, name: "Thorsager Kirke", type: "Rundkirke", dating: "Formentlig 1200-tallet", period: "Middelalder", lon: 10.46, lat: 56.34, church: true },
-  { id: 1500000002, name: "Bregnet Kirke", type: "Kirkebygning", dating: "Byggeår ukendt", period: "Historisk tid, uspecificeret", lon: 10.49, lat: 56.29, church: true },
+  { id: 1500000001, name: "Thorsager Kirke", type: "Rundkirke", dating: "Historisk tid", period: "Historisk tid, uspecificeret", lon: 10.46, lat: 56.34, church: true },
+  { id: 1500000002, name: "Bregnet Kirke", type: "Kirkebygning", dating: "Historisk tid", period: "Historisk tid, uspecificeret", lon: 10.49, lat: 56.29, church: true },
 ];
 
 /** Id'et på gruppen, hvis fortidsmindet ikke selv er det første i den. */

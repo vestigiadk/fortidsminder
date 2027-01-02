@@ -84,17 +84,17 @@ Styrelsen [skriver](https://slks.dk/omraader/kulturarv/databaserne/rettigheder-t
 ### Fredede bygninger (Slots- og Kulturstyrelsen)
 
 - **WFS:** `https://kulturarv.slks.dk/api/ows/fb/wfs`. Dokumenteret og uden nøgle. Laget `fb:bygningsinfo_fredningssag` har cirka 7.100 bygninger i 3.861 sager med navn, adresse, byggeår fra BBR og punkt. Enkelte sager har kun et fredet område og hentes fra `fb:sag_flade_fredningsomfang`. Importen laver ét sted pr. sag, og `internal/building` har reglerne.
-- **Kun godkendte steder:** registeret rummer tusindvis af private hjem og har intet felt for adgang eller seværdighed. Guiden henter derfor kun de 1.173 sager i `internal/building/approved.csv`, som er gennemgået i hånden. En ny fredning vises ikke, før den er tilføjet der. Filen har sagens nummer og vores egne oplysninger: type, »Kan besøges« eller »Ses udefra«, om nogen bor der, artikel på Wikipedia (via Wikidata, CC0) og i få tilfælde et punkt ved en offentlig parkeringsplads eller et museum (OpenStreetMap, ODbL) i stedet for ved et hjem. Styrelsens data ligger ikke i repoet.
+- **Kun godkendte steder:** registeret rummer tusindvis af private hjem og har intet felt for adgang eller seværdighed. Guiden henter derfor kun de 1.173 sager i `internal/building/approved.csv`, som er gennemgået i hånden. En ny fredning vises ikke, før den er tilføjet der. Filen har sagens nummer og vores egne oplysninger: type, »Kan besøges« eller »Ses udefra«, om nogen bor der, og i få tilfælde et punkt ved en offentlig parkeringsplads eller et museum (OpenStreetMap, ODbL) i stedet for ved et hjem. Styrelsens data ligger ikke i repoet.
 - **Hjem:** adressen vises ikke, og de er kun med i »Værd at besøge«, hvis stedet kan besøges.
 - **Id** er sagens nummer plus en milliard, så de ikke støder sammen med fortidsmindernes.
 
-### Kirker (Wikidata, Wikipedia og Danmarks Kirker)
+### Kirker (Wikidata og Danmarks Kirker)
 
 Kirkerne ligger i `internal/church/churches.csv` og følger med programmet, så importen ikke afhænger af en kilde mere. Opgjort 2. januar 2027.
 
-- **Wikidata** (CC0) har leveret navn, kommune, punkt, Lex-id og titlen på artiklen på dansk Wikipedia. Udtrækket er de emner i Danmark, der er en kirke eller en undertype.
+- **Wikidata** (CC0) har leveret navn, kommune, punkt og Lex-id. Udtrækket er de emner i Danmark, der er en kirke eller en undertype.
 - **Udeladt:** kirker, der er revet ned eller solgt, og steder, der ikke kunne genfindes i OpenStreetMap og ikke blev bekræftet på anden måde. Kirker, der allerede er med som fredede bygninger, er ikke med to gange.
-- **Byggeår** er fra feltet »bygget« på Wikipedia og ellers fra Wikidata. De er usikre, så listen har kun et omtrentligt tidspunkt, der begynder med »Formentlig«. Er kilderne uenige, eller mangler året, står der »Byggeår ukendt«.
+- **Byggeår** er ikke med, før der er fundet en pålidelig kilde. Alle kirker hører derfor under »Historisk tid, uspecificeret« i periodefilteret.
 - **[Danmarks Kirker](https://danmarkskirker.natmus.dk/)** er Nationalmuseets værk og dækker cirka to tredjedele af landets kirker. Guiden linker til kirkens side og henter intet derfra. Linkene er fundet ud fra navn og postnummer.
 - **Id** er nummeret i Wikidata plus 1,5 milliarder. Behold derfor nummeret, hvis en kirke rettes, så gemte steder ikke forsvinder.
 

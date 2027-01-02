@@ -11,8 +11,8 @@ func TestChurches(t *testing.T) {
 	if err := s.Replace(t.Context(), []wfs.Monument{
 		{ID: 1, Name: "Hover Kirke", Type: "Kirke", Dating: "Middelalder", X: 550000, Y: 6200000, Sign: true},
 		{ID: 2, Name: "Hover Kirke", Type: "Kirke eller kloster", Dating: "Opført 1500", X: 550010, Y: 6200000, Visit: wfs.Inside, Building: &wfs.Building{}},
-		{ID: 3, Name: "Hover Kirke", Type: "Kirkebygning", Dating: "Formentlig 1100-tallet", X: 550020, Y: 6200000, Church: &wfs.Church{Municipality: "Vejle"}},
-		{ID: 4, Name: "Ny Kirke", Type: "Rundkirke", Dating: "Byggeår ukendt", X: 560000, Y: 6200000, Church: &wfs.Church{}},
+		{ID: 3, Name: "Hover Kirke", Type: "Kirkebygning", Dating: "Historisk tid", X: 550020, Y: 6200000, Church: &wfs.Church{Municipality: "Vejle"}},
+		{ID: 4, Name: "Ny Kirke", Type: "Rundkirke", Dating: "Historisk tid", X: 560000, Y: 6200000, Church: &wfs.Church{}},
 	}, 1); err != nil {
 		t.Fatal(err)
 	}
@@ -27,7 +27,7 @@ func TestChurches(t *testing.T) {
 		"værd at besøge":    {Filter{WorthVisiting: true}, 2},
 		"kommune":           {Filter{Query: "vejle"}, 1},
 		"type i flertal":    {Filter{Query: "rundkirker"}, 1},
-		"middelalder":       {Filter{Periods: []string{"Middelalder"}, Register: Churches}, 1},
+		"historisk tid":     {Filter{Periods: []string{"Historisk tid, uspecificeret"}, Register: Churches}, 2},
 	} {
 		if ms, total, err := s.Search(t.Context(), c.f, 10, 0); err != nil || total != c.want || c.f.Register == Churches && !ms[0].Church {
 			t.Errorf("%s: fik %d, ventede %d (fejl %v)", name, total, c.want, err)

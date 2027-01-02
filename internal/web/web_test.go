@@ -46,7 +46,7 @@ func (f *fake) Get(_ context.Context, id int) (store.Monument, error) {
 	}
 	if id == 4 {
 		c := one
-		c.Name, c.Type, c.Dating, c.Church = "Hover Kirke", "Kirkebygning", "Formentlig 1100-tallet", true
+		c.Name, c.Type, c.Dating, c.Church = "Hover Kirke", "Kirkebygning", "Historisk tid", true
 		return c, f.err
 	}
 	if id != 1 {
@@ -231,7 +231,7 @@ func TestOtherHostsRedirect(t *testing.T) {
 
 func TestChurchPageHasItsOwnMetadata(t *testing.T) {
 	body := get(t, &fake{}, "/fortidsminde/4").Body.String()
-	if !strings.Contains(body, "<title>Hover Kirke – Find Fortiden</title>") || !strings.Contains(body, "Kirkebygning. Formentlig 1100-tallet.") {
+	if !strings.Contains(body, "<title>Hover Kirke – Find Fortiden</title>") || !strings.Contains(body, "Kirkebygning. Se placeringen") {
 		t.Errorf("forkert titel: %s", body)
 	}
 }

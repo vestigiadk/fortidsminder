@@ -49,8 +49,8 @@ var rules = []struct{ needle, period string }{
 	{"udateret", Undated},
 }
 
-// built er byggeåret i dateringen af en fredet bygning eller en kirke, se internal/building og internal/church.
-var built = regexp.MustCompile(`(?:opført|formentlig|formentlig omkring) (\d{4})(?:-tallet)?$`)
+// built er byggeåret i dateringen af en fredet bygning, se internal/building.
+var built = regexp.MustCompile(`opført (\d{4})$`)
 
 // Of returnerer hovedperioden for en datering fra registeret.
 func Of(dating string) string {

@@ -15,7 +15,7 @@ import { PlaceActions } from "./PlaceActions";
 import { Visit } from "./Visit";
 import { Marks } from "./Worth";
 
-const works: Record<string, string> = { "trap.lex.dk": "Trap Danmark på Lex", "da.wikipedia.org": "Wikipedia", "danmarkskirker.natmus.dk": "Danmarks Kirker, Nationalmuseet" };
+const works: Record<string, string> = { "trap.lex.dk": "Trap Danmark på Lex", "danmarkskirker.natmus.dk": "Danmarks Kirker, Nationalmuseet" };
 const encyclopedia = (url: string) => works[new URL(url).hostname] ?? "Lex – Danmarks Nationalleksikon";
 
 /** Mange fredede bygninger er private hjem. Guiden må ikke få nogen til at gå tættere på end vejen. */
@@ -68,9 +68,7 @@ export function Details({ id, onBack, onShow }: { id: number; /** Uden onBack st
   const p = periodOf(m.period);
   const article = articleAbout(m.type);
   const { building } = m;
-  const unsure = m.church && m.dating.startsWith("Formentlig");
   const facts: [string, ReactNode][] = m.church ? [
-    ["Byggeår", unsure ? `${m.dating}. Usikker datering fra Wikipedia eller Wikidata.` : "Ukendt"],
     ["Kommune", m.municipality],
     ["Koordinater", `${m.lat.toFixed(5)}, ${m.lon.toFixed(5)}`],
   ] : building ? [
@@ -93,7 +91,7 @@ export function Details({ id, onBack, onShow }: { id: number; /** Uden onBack st
           <Box sx={{ width: 52, height: 52, flexShrink: 0, borderRadius: "50%", bgcolor: p.color, color: "#fff", display: "grid", placeItems: "center" }}><KindIcon type={m.type} size={30} /></Box>
           <Box>
             <Typography sx={{ fontWeight: 600 }}>{m.type}</Typography>
-            <Typography color="text.secondary">{unsure ? `${m.dating} (usikkert)` : building || m.church ? m.dating : describeDating(m.dating, m.period)}</Typography>
+            {!m.church && <Typography color="text.secondary">{building ? m.dating : describeDating(m.dating, m.period)}</Typography>}
           </Box>
         </Box>
         <Marks attraction={m.attraction} sign={m.sign} visit={m.visit} />

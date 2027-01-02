@@ -35,7 +35,7 @@ func member(layer string, id int, name, address, year string, x int) string {
 func TestFetch(t *testing.T) {
 	before := approved
 	defer func() { approved = before }()
-	approved = map[int]entry{5: {kind: "Mølle", visit: wfs.Inside, article: "Test_Mølle"}, 6: {kind: "Herregård", visit: wfs.Outside, home: true, x: 1, y: 2}}
+	approved = map[int]entry{5: {kind: "Mølle", visit: wfs.Inside}, 6: {kind: "Herregård", visit: wfs.Outside, home: true, x: 1, y: 2}}
 	for id := 100; id < 120; id++ {
 		approved[id] = entry{kind: "Fyr", visit: wfs.Outside}
 	}
@@ -60,8 +60,7 @@ func TestFetch(t *testing.T) {
 		t.Fatalf("fik %d steder, fejl %v", len(ms), err)
 	}
 	mill, manor, light := ms[0], ms[1], ms[21]
-	if mill.ID != firstID+5 || mill.X != 110 || mill.Dating != "Ældste del opført 1650" || mill.Building.Address != "Vej 1" || mill.Visit != wfs.Inside ||
-		mill.Articles[0] != (wfs.Article{Title: "Test Mølle", URL: wiki + "Test_M%C3%B8lle"}) {
+	if mill.ID != firstID+5 || mill.X != 110 || mill.Dating != "Ældste del opført 1650" || mill.Building.Address != "Vej 1" || mill.Visit != wfs.Inside {
 		t.Errorf("møllen er forkert: %+v %+v", mill, mill.Building)
 	}
 	// Et hjem har hverken adresse eller registerets eget punkt.

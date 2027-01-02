@@ -46,16 +46,13 @@ export function About({ onBack }: { onBack: () => void }) {
         <Typography>
           Registeret rummer flere tusinde fredede bygninger mere. Mange af dem er private hjem, og dem viser guiden ikke vej til. Vi har derfor udvalgt stederne i hånden. Nogle få er også bolig, og så står det ved stedet. Registeret fortæller ikke, om man kan komme ind, så »Kan besøges« og »Ses udefra« er vores vurdering. Ser du en fejl, må du gerne skrive til <Link href={`mailto:${contact}`}>{contact}</Link>.
         </Typography>
-        <Typography>
-          Links til Wikipedia kommer fra <Link href="https://www.wikidata.org/">Wikidata</Link>.
-        </Typography>
       </Section>}
       {churches > 0 && <Section title="Kirker">
         <Typography>
           Guiden viser {formatCount(churches)} kirker. På kortet er de kors. Navne, placering og links kommer fra <Link href="https://www.wikidata.org/">Wikidata</Link>. Nogle få fredede kirker står i stedet under fredede bygninger, og kirkeruiner og kirketomter under fortidsminder.
         </Typography>
         <Typography>
-          Byggeårene kommer fra Wikipedia og Wikidata og er usikre. Derfor viser guiden kun et omtrentligt tidspunkt, og mange kirker er bygget om flere gange. Den grundige beskrivelse finder du i Nationalmuseets værk <Link href="https://danmarkskirker.natmus.dk/">Danmarks Kirker</Link>, som guiden linker til, når kirken er med dér. Ser du en fejl, må du gerne skrive til <Link href={`mailto:${contact}`}>{contact}</Link>.
+          Guiden viser ikke, hvornår kirkerne er bygget, fordi vi endnu ikke har fundet en pålidelig kilde. Du finder dem derfor ved at vælge hele historisk tid, men ikke under middelalder eller nyere tid. Den grundige beskrivelse finder du i Nationalmuseets værk <Link href="https://danmarkskirker.natmus.dk/">Danmarks Kirker</Link>, som guiden linker til, når kirken er med dér. Ser du en fejl, må du gerne skrive til <Link href={`mailto:${contact}`}>{contact}</Link>.
         </Typography>
       </Section>}
       <Section title="Værd at besøge">

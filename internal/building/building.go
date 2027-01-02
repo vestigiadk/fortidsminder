@@ -28,23 +28,22 @@ const (
 	maxID   = math.MaxInt32 - firstID
 	// Tjenesten leverer højst så mange poster i ét svar. Der er cirka 7.100 bygninger.
 	pageSize = 10000
-	wiki     = "https://da.wikipedia.org/wiki/"
 
 	buildings = "bygningsinfo_fredningssag"
 	areas     = "sag_flade_fredningsomfang"
 )
 
 // approved er gennemgået i hånden. Kolonnerne er sagens nummer, guidens egen type, om stedet kan besøges
-// (inside) eller kun ses udefra (outside), om nogen bor der, titlen på en artikel på dansk Wikipedia fra
-// Wikidata (CC0) og et punkt i EPSG:25832, når registerets ville vise vej til et hjem.
+// (inside) eller kun ses udefra (outside), om nogen bor der, og et punkt i EPSG:25832,
+// når registerets ville vise vej til et hjem.
 //
 //go:embed approved.csv
 var approvedCSV []byte
 
 type entry struct {
-	kind, visit, article string
-	home                 bool
-	x, y                 float64
+	kind, visit string
+	home        bool
+	x, y        float64
 }
 
 var approved = mustRead(approvedCSV)
@@ -59,11 +58,11 @@ func mustRead(data []byte) map[int]entry {
 	out := make(map[int]entry, len(rows))
 	for _, row := range rows[1:] {
 		id, err := strconv.Atoi(row[0])
-		e := entry{kind: row[1], visit: row[2], home: row[3] == "home", article: row[4]}
-		if row[5] != "" {
+		e := entry{kind: row[1], visit: row[2], home: row[3] == "home"}
+		if row[4] != "" {
 			var errX, errY error
-			e.x, errX = strconv.ParseFloat(row[5], 64)
-			e.y, errY = strconv.ParseFloat(row[6], 64)
+			e.x, errX = strconv.ParseFloat(row[4], 64)
+			e.y, errY = strconv.ParseFloat(row[5], 64)
 			err = errors.Join(err, errX, errY)
 		}
 		if _, twice := out[id]; err != nil || twice || id < 1 || id > maxID || e.kind == "" || (e.visit != wfs.Inside && e.visit != wfs.Outside) {
@@ -148,9 +147,6 @@ func site(id int, e entry, parts []feature) wfs.Monument {
 	}
 	if !e.home {
 		m.Building.Address = address(parts)
-	}
-	if e.article != "" {
-		m.Articles = []wfs.Article{{Title: strings.ReplaceAll(e.article, "_", " "), URL: wiki + url.PathEscape(e.article)}}
 	}
 	return m
 }

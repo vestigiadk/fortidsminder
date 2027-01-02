@@ -326,7 +326,7 @@ export interface components {
          * @enum {string}
          */
         Visit: "inside" | "outside";
-        /** @description Om stedet er fra guidens egen liste over kirker. Dateringen er så fra Wikipedia eller Wikidata og er usikker. */
+        /** @description Om stedet er fra guidens egen liste over kirker. Byggeåret er ikke med, så dateringen er altid »Historisk tid«. */
         Church: boolean;
         /** @description Findes kun for fredede bygninger */
         Building: {
@@ -360,7 +360,7 @@ export interface components {
             protectionZone: boolean;
             /** @description Den officielle registrering eller kirkens side på Wikidata */
             sourceUrl: string;
-            /** @description Artikler om stedet på Lex, herunder Trap Danmark, på Wikipedia eller i Danmarks Kirker */
+            /** @description Artikler om stedet på Lex, herunder Trap Danmark, eller i Danmarks Kirker */
             articles: components["schemas"]["Article"][];
             access?: components["schemas"]["Access"];
             building?: components["schemas"]["Building"];
