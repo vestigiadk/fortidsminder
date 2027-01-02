@@ -848,6 +848,21 @@ test("guiden foreslår at markere et sted som besøgt, når man har været der l
   expect(seen.filter((u) => u.includes("56.2302"))).toEqual([]);
 });
 
+test("beskeder ligger fri af telefonens statuslinje og bundkant", async ({ page }, info) => {
+  test.skip(info.project.name !== "mobil");
+  const top = 59, bottom = 34;
+  const cdp = await page.context().newCDPSession(page);
+  await cdp.send("Emulation.setSafeAreaInsetsOverride", { insets: { top, bottom } });
+  await atPoskaer(page);
+  await wait(page);
+  await expect(question(page)).toBeVisible();
+  await expect.poll(async () => (await question(page).boundingBox())!.y).toBeGreaterThanOrEqual(top);
+  await question(page).getByRole("button", { name: "Markér som besøgt" }).click();
+  const message = page.locator(".MuiSnackbar-root");
+  await expect(message).toHaveCount(1);
+  await expect.poll(async () => { const box = (await message.boundingBox())!; return box.y + box.height; }).toBeLessThanOrEqual(page.viewportSize()!.height - bottom);
+});
+
 test("siger man nej tak, bliver man ikke spurgt om stedet igen", async ({ page }) => {
   await atPoskaer(page);
   await wait(page);

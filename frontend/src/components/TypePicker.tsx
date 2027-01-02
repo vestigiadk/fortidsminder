@@ -36,7 +36,7 @@ export function TypePicker({ types, chosen, only, onChange }: Props) {
         <Box component="span" sx={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{label}</Box>
       </Button>
       <Popover open={open} anchorEl={anchor.current} onClose={() => setOpen(false)} anchorOrigin={{ vertical: "bottom", horizontal: "left" }}
-        slotProps={{ paper: { "aria-label": "Vælg typer", role: "dialog", sx: { width: 350, maxWidth: "calc(100vw - 32px)", mt: 0.5, display: "flex", flexDirection: "column", maxHeight: "min(620px, calc(100dvh - 32px))" } } }}>
+        slotProps={{ paper: { "aria-label": "Vælg typer", role: "dialog", sx: { width: 350, maxWidth: "calc(100vw - 32px)", mt: 0.5, display: "flex", flexDirection: "column", maxHeight: "min(620px, calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom)))" } } }}>
         <Panel types={types} chosen={chosen} only={only} onChange={onChange} onClose={() => setOpen(false)} />
       </Popover>
     </>
