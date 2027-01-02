@@ -64,6 +64,8 @@ export const theme = createTheme({
     },
     // Uden det lægger mørkt et lysere slør over menuer og paneler, som så ikke passer til resten.
     MuiPaper: { styleOverrides: { root: { backgroundImage: "none" } } },
+    // Uden det ligger beskederne under telefonens statuslinje og hak. De midterste må ikke skubbes til siden.
+    MuiSnackbar: { styleOverrides: { root: { marginTop: "env(safe-area-inset-top)", marginBottom: "env(safe-area-inset-bottom)" }, anchorOriginBottomLeft: { marginLeft: "env(safe-area-inset-left)", marginRight: "env(safe-area-inset-right)" } } },
     MuiButton: { defaultProps: { disableElevation: true }, styleOverrides: { root: { minHeight: 44 } } },
     MuiButtonBase: { defaultProps: { disableRipple: true }, styleOverrides: { root: { fontFamily: "inherit" } } },
     MuiInputBase: { styleOverrides: { input: { "&::placeholder": { color: themeColor("text-secondary"), opacity: 1 } } } },
