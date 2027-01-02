@@ -2,7 +2,7 @@
 
 En online guide til Danmarks fortidsminder for historieinteresserede, der vil ud og opleve de fysiske spor af Danmarks fortid. Kortet er guidens omdrejningspunkt.
 
-Prototypen gør alle beskyttede fortidsminder, 1.173 udvalgte fredede bygninger og knap 2.500 kirker tilgængelige via opslag og kortsøgning. Guiden bruger indtil videre ingen billeder.
+Prototypen gør alle beskyttede fortidsminder, 1.172 udvalgte fredede bygninger og knap 2.500 kirker tilgængelige via opslag og kortsøgning. Guiden bruger indtil videre ingen billeder.
 
 ## Kom i gang
 
@@ -75,7 +75,7 @@ Opgjort 29. december 2026.
 
 - **WFS:** `https://kulturarv.slks.dk/api/ows/ff/wfs`. Dokumenteret og uden nøgle. Laget `ff:lokalitet_beskyttet` har 35.230 beskyttede fortidsminder med stednavn, anlægstype, datering og punkt. Et svar rummer højst 10.000 poster, så der skal pagineres.
 - **JSON:API:** `https://kulturarv.slks.dk/api/ff`. Bruges af styrelsens eget Kulturarvskort, men er ikke nævnt i deres udviklervejledning og kan derfor ændre sig uden varsel. Importen henter seværdighedskategori og skilt herfra med seks kald, da de hverken findes i WFS'en eller i den daglige GeoPackage-eksport. Formidlingstekster og fotos hentes ikke.
-- **»Værd at besøge«** er alle kirker, fredede bygninger, man kan besøge, og de 2.632 fortidsminder, der enten er verdensarv (10), national (412) eller lokal seværdighed (619) eller har et skilt på stedet (2.105). Reglerne står i `internal/attraction`. Registeret mærker kun tre som verdensarv, så de fem vikingeborge og de to høje i Jelling er tilføjet i koden. Svigter kilden, stopper importen, og de eksisterende data bliver stående.
+- **»Værd at besøge«** er alle kirker, fredede bygninger, man kan besøge, og de 2.632 fortidsminder, der enten er verdensarv (10), national (412) eller lokal seværdighed (619) eller har et skilt på stedet (2.105). Reglerne står i `internal/attraction`. Registeret mærker kun tre som verdensarv, så de fem vikingeborge og de to høje i Jelling er tilføjet i koden. Domkirkerne er sidestillet med de nationale seværdigheder, og Roskilde Domkirke er verdensarv; det sættes i `internal/church`. Svigter kilden, stopper importen, og de eksisterende data bliver stående.
 - **»Gemt« og »Besøgt«** ligger i brugerens browser (`frontend/src/mine.ts`) og sendes kun til serveren, hvis man er logget ind. Filteret og listen beregnes ud fra kortets punkter, også når de besøgte er skjult, så serveren ikke får at vide, hvor man har været.
 - **Nationale seværdigheder:** 415 fortidsminder, heraf 412 med formidlingstekst og 249 med mindst ét offentligt foto.
 
@@ -84,7 +84,7 @@ Styrelsen [skriver](https://slks.dk/omraader/kulturarv/databaserne/rettigheder-t
 ### Fredede bygninger (Slots- og Kulturstyrelsen)
 
 - **WFS:** `https://kulturarv.slks.dk/api/ows/fb/wfs`. Dokumenteret og uden nøgle. Laget `fb:bygningsinfo_fredningssag` har cirka 7.100 bygninger i 3.861 sager med navn, adresse, byggeår fra BBR og punkt. Enkelte sager har kun et fredet område og hentes fra `fb:sag_flade_fredningsomfang`. Importen laver ét sted pr. sag, og `internal/building` har reglerne.
-- **Kun godkendte steder:** registeret rummer tusindvis af private hjem og har intet felt for adgang eller seværdighed. Guiden henter derfor kun de 1.173 sager i `internal/building/approved.csv`, som er gennemgået i hånden. En ny fredning vises ikke, før den er tilføjet der. Filen har sagens nummer og vores egne oplysninger: type, »Kan besøges« eller »Ses udefra«, om nogen bor der, og i få tilfælde et punkt ved en offentlig parkeringsplads eller et museum (OpenStreetMap, ODbL) i stedet for ved et hjem. Styrelsens data ligger ikke i repoet.
+- **Kun godkendte steder:** registeret rummer tusindvis af private hjem og har intet felt for adgang eller seværdighed. Guiden henter derfor kun de 1.172 sager i `internal/building/approved.csv`, som er gennemgået i hånden. En ny fredning vises ikke, før den er tilføjet der. Filen har sagens nummer og vores egne oplysninger: type, »Kan besøges« eller »Ses udefra«, om nogen bor der, og i få tilfælde et punkt ved en offentlig parkeringsplads eller et museum (OpenStreetMap, ODbL) i stedet for ved et hjem. Styrelsens data ligger ikke i repoet.
 - **Hjem:** adressen vises ikke, og de er kun med i »Værd at besøge«, hvis stedet kan besøges.
 - **Id** er sagens nummer plus en milliard, så de ikke støder sammen med fortidsmindernes.
 
@@ -93,7 +93,7 @@ Styrelsen [skriver](https://slks.dk/omraader/kulturarv/databaserne/rettigheder-t
 Kirkerne ligger i `internal/church/churches.csv` og følger med programmet, så importen ikke afhænger af en kilde mere. Opgjort 2. januar 2027.
 
 - **Wikidata** (CC0) har leveret navn, kommune, punkt og Lex-id. Udtrækket er de emner i Danmark, der er en kirke eller en undertype.
-- **Udeladt:** kirker, der er revet ned eller solgt, og steder, der ikke kunne genfindes i OpenStreetMap og ikke blev bekræftet på anden måde. Kirker, der allerede er med som fredede bygninger, er ikke med to gange.
+- **Udeladt:** kirker, der er revet ned eller solgt, og steder, der ikke kunne genfindes i OpenStreetMap og ikke blev bekræftet på anden måde. Kirker, der allerede er med som fredede bygninger, er ikke med to gange. Den katolske domkirke, Sankt Ansgars Kirke, er også fredet, men står under kirker som de andre domkirker.
 - **Byggeår** er ikke med, før der er fundet en pålidelig kilde. Alle kirker hører derfor under »Historisk tid, uspecificeret« i periodefilteret.
 - **[Danmarks Kirker](https://danmarkskirker.natmus.dk/)** er Nationalmuseets værk og dækker cirka to tredjedele af landets kirker. Guiden linker til kirkens side og henter intet derfra. Linkene er fundet ud fra navn og postnummer.
 - **Id** er nummeret i Wikidata plus 1,5 milliarder. Behold derfor nummeret, hvis en kirke rettes, så gemte steder ikke forsvinder.

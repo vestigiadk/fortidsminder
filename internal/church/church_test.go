@@ -56,3 +56,19 @@ func TestChurch(t *testing.T) {
 		t.Errorf("fik %v", m.Articles)
 	}
 }
+
+func TestCathedrals(t *testing.T) {
+	got := map[string]int{}
+	for _, m := range All() {
+		if m.Attraction == "" {
+			continue
+		}
+		got[m.Attraction]++
+		if m.Type != "Domkirke" || (m.Attraction == "world") != (m.Name == "Roskilde Domkirke") {
+			t.Errorf("%s (%s) er %q", m.Name, m.Type, m.Attraction)
+		}
+	}
+	if got["world"] != 1 || got["national"] != 10 {
+		t.Errorf("fik %v", got)
+	}
+}
