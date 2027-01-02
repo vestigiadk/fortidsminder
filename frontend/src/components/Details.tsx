@@ -1,14 +1,14 @@
 import { Box, Button, Link as MuiLink, Skeleton, Typography } from "@mui/material";
 import { ArrowLeftIcon, ArrowSquareOutIcon, BookOpenTextIcon, NavigationArrowIcon } from "@phosphor-icons/react";
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { ApiError, type MonumentDetails, noFilters, useMonument, usePoints } from "../api/client";
+import { ApiError, type MonumentDetails, noFilters, registerOf, useMonument, usePoints } from "../api/client";
 import { describeDating } from "../datings";
 import { at, distance } from "../geo";
 import { articleAbout, KindIcon } from "../kinds";
 import { useOnline } from "../offline";
 import { directionsLink, osmUrl, usesMapApp } from "../maps";
 import { periodOf } from "../periods";
-import { frontTitle, siteName } from "../site";
+import { frontTitle, nounFor, siteName } from "../site";
 import { type Message, MessageBar, MineButtons } from "./Mine";
 import { MonumentList, Notice } from "./ResultList";
 import { PlaceActions } from "./PlaceActions";
@@ -90,6 +90,7 @@ export function Details({ id, onBack, onShow }: { id: number; /** Uden onBack st
         <Box sx={{ display: "flex", alignItems: "center", gap: 1.5, mt: 2 }}>
           <Box sx={{ width: 52, height: 52, flexShrink: 0, borderRadius: "50%", bgcolor: p.color, color: "#fff", display: "grid", placeItems: "center" }}><KindIcon type={m.type} size={30} /></Box>
           <Box>
+            {!m.church && <Typography variant="body2" color="text.secondary" sx={{ "&::first-letter": { textTransform: "uppercase" } }}>{nounFor(registerOf(m), 1)}</Typography>}
             <Typography sx={{ fontWeight: 600 }}>{m.type}</Typography>
             {!m.church && <Typography color="text.secondary">{building ? m.dating : describeDating(m.dating, m.period)}</Typography>}
           </Box>

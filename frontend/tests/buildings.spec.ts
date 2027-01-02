@@ -39,6 +39,7 @@ test("detaljerne siger, om man kan besøge bygningen", async ({ page }) => {
   await start(page, "/fortidsminde/1000000001");
   const article = page.getByRole("article");
   await expect(article.getByRole("heading", { name: "Rosenholm Mølle" })).toBeVisible();
+  await expect(article.getByText("fredet bygning", { exact: true })).toBeVisible();
   await expect(article.getByRole("list", { name: "Seværdighed og adgang" })).toHaveText("Kan besøges");
   await expect(article).toContainText("Tjek åbningstiderne");
   await expect(article).toContainText("Møllevej 1");
@@ -64,4 +65,9 @@ test("et hus på kortet åbner bygningen", async ({ page }) => {
     await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
     await expect(page).toHaveURL(/fortidsminde\/1000000001/, { timeout: 1000 });
   }).toPass();
+});
+
+test("detaljerne siger, at stedet er et fortidsminde", async ({ page }) => {
+  await start(page, "/fortidsminde/3");
+  await expect(page.getByRole("article").getByText("fortidsminde", { exact: true })).toBeVisible();
 });

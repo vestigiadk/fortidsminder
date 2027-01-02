@@ -31,6 +31,7 @@ test("kirken har et link til Danmarks Kirker og intet byggeår", async ({ page }
   await start(page, "/fortidsminde/1500000001");
   const article = page.getByRole("article");
   await expect(article.getByRole("heading", { name: "Thorsager Kirke" })).toBeVisible();
+  await expect(article.getByText(/^(fortidsminde|fredet bygning|kirke)$/i)).toHaveCount(0);
   await expect(article).not.toContainText("Byggeår");
   await expect(article).not.toContainText("Historisk tid");
   await expect(article.getByRole("link", { name: /Danmarks Kirker, Nationalmuseet/ })).toHaveAttribute("href", "https://danmarkskirker.natmus.dk/Home/GetChurch/9000");
