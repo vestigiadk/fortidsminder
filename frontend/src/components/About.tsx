@@ -41,7 +41,7 @@ export function About({ onBack }: { onBack: () => void }) {
       </Section>
       {buildings > 0 && <Section title="Fredede bygninger">
         <Typography>
-          Guiden viser også {formatCount(buildings)} fredede bygninger og anlæg, for eksempel slotte, møller, fyr og stationer. På kortet er de firkanter. Navn, byggeår og placering kommer fra Slots- og Kulturstyrelsens register over <Link href="https://kulturarv.slks.dk/">fredede og bevaringsværdige bygninger</Link>. Typerne er vores egne.
+          Guiden viser også {formatCount(buildings)} fredede bygninger og anlæg, for eksempel slotte, møller, fyr og stationer. Når du zoomer ind på kortet, er de huse. Navn, byggeår og placering kommer fra Slots- og Kulturstyrelsens register over <Link href="https://kulturarv.slks.dk/">fredede og bevaringsværdige bygninger</Link>. Typerne er vores egne.
         </Typography>
         <Typography>
           Registeret rummer flere tusinde fredede bygninger mere. Mange af dem er private hjem, og dem viser guiden ikke vej til. Vi har derfor udvalgt stederne i hånden. Nogle få er også bolig, og så står det ved stedet. Registeret fortæller ikke, om man kan komme ind, så »Kan besøges« og »Ses udefra« er vores vurdering. Ser du en fejl, må du gerne skrive til <Link href={`mailto:${contact}`}>{contact}</Link>.
@@ -49,7 +49,7 @@ export function About({ onBack }: { onBack: () => void }) {
       </Section>}
       {churches > 0 && <Section title="Kirker">
         <Typography>
-          Guiden viser {formatCount(churches)} kirker. På kortet er de kors. Navne, placering og links kommer fra <Link href="https://www.wikidata.org/">Wikidata</Link>. Nogle få fredede kirker står i stedet under fredede bygninger, og kirkeruiner og kirketomter under fortidsminder.
+          Guiden viser {formatCount(churches)} kirker. Når du zoomer ind på kortet, er de kors. Navne, placering og links kommer fra <Link href="https://www.wikidata.org/">Wikidata</Link>. Nogle få fredede kirker står i stedet under fredede bygninger, og kirkeruiner og kirketomter under fortidsminder.
         </Typography>
         <Typography>
           Guiden viser ikke, hvornår kirkerne er bygget, fordi vi endnu ikke har fundet en pålidelig kilde. Du finder dem derfor ved at vælge hele historisk tid, men ikke under middelalder eller nyere tid. Den grundige beskrivelse finder du i Nationalmuseets værk <Link href="https://danmarkskirker.natmus.dk/">Danmarks Kirker</Link>, som guiden linker til, når kirken er med dér. Ser du en fejl, må du gerne skrive til <Link href={`mailto:${contact}`}>{contact}</Link>.

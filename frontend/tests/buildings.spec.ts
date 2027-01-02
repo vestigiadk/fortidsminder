@@ -56,7 +56,7 @@ test("ved et privat hjem beder guiden om hensyn og viser ingen adresse", async (
   expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
 });
 
-test("en firkant på kortet åbner bygningen", async ({ page }) => {
+test("et hus på kortet åbner bygningen", async ({ page }) => {
   await start(page, "/#16/56.25/10.55");
   await expect(page.getByText("1 sted på kortet")).toBeVisible();
   const box = (await page.locator("canvas.maplibregl-canvas").boundingBox())!;

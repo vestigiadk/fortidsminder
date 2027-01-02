@@ -50,3 +50,22 @@ test("et kors på kortet åbner kirken", async ({ page }) => {
     await expect(page).toHaveURL(/fortidsminde\/1500000001/, { timeout: 1000 });
   }).toPass();
 });
+
+test("det valgte sted har samme symbol som på kortet", async ({ page }) => {
+  for (const [id, shape] of [[1, "monuments"], [1000000001, "buildings"], [1500000001, "churches"]] as const) {
+    await start(page, `/fortidsminde/${id}`);
+    await expect(page.getByTestId("selected").locator("svg")).toHaveAttribute("data-shape", shape);
+  }
+});
+
+test("både prikken langt ude og symbolet tæt på kan vælges", async ({ page }) => {
+  for (const zoom of [11, 12]) {
+    await start(page, `/#${zoom}/56.28/10.47`);
+    const box = (await page.locator("canvas.maplibregl-canvas").boundingBox())!;
+    await expect(async () => {
+      await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+      await expect(page).toHaveURL(/fortidsminde\/5/, { timeout: 1000 });
+    }).toPass();
+    await page.goto("about:blank");
+  }
+});
