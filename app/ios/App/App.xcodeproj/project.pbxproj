@@ -132,9 +132,6 @@
 		504EC3051FED79650016851F /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				F1DF02170000000000000009 /* WidgetTests.swift */,
-				F1DF02170000000000000002 /* WidgetPlugin.swift */,
-				F1DF02170000000000000003 /* App.entitlements */,
 				F1DF0217000000000000000A /* Widget.appex */,
 				504EC3041FED79650016851F /* App.app */,
 				6CF36F8F4EDB991DBF29FC71 /* AppTests.xctest */,
@@ -145,6 +142,8 @@
 		504EC3061FED79650016851F /* App */ = {
 			isa = PBXGroup;
 			children = (
+				F1DF02170000000000000002 /* WidgetPlugin.swift */,
+				F1DF02170000000000000003 /* App.entitlements */,
 				9575E846302683BC004C1ED7 /* CapacitorView.swift */,
 				9575E844302683A6004C1ED7 /* App.swift */,
 				50379B222058CBB4000EE86E /* capacitor.config.json */,
@@ -162,6 +161,7 @@
 		6BF13AC72E3912B393272F29 /* AppTests */ = {
 			isa = PBXGroup;
 			children = (
+				F1DF02170000000000000009 /* WidgetTests.swift */,
 				E5377602A102F0C4624B43E3 /* OfflineTests.swift */,
 			);
 			name = AppTests;
@@ -308,12 +308,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				F1DF0217000000000000000D /* Places.swift in Sources */,
-				F1DF0217000000000000000E /* Glyph.swift in Sources */,
-				F1DF0217000000000000000F /* NearbyView.swift in Sources */,
-				F1DF02170000000000000010 /* WidgetTests.swift in Sources */,
-				F1DF0217000000000000000B /* Places.swift in Sources */,
-				F1DF0217000000000000000C /* WidgetPlugin.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -343,6 +337,8 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F1DF0217000000000000000B /* Places.swift in Sources */,
+				F1DF0217000000000000000C /* WidgetPlugin.swift in Sources */,
 				9575E845302683A8004C1ED7 /* App.swift in Sources */,
 				504EC3081FED79650016851F /* AppDelegate.swift in Sources */,
 				9575E847302683C1004C1ED7 /* CapacitorView.swift in Sources */,
@@ -354,6 +350,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F1DF0217000000000000000D /* Places.swift in Sources */,
+				F1DF0217000000000000000E /* Glyph.swift in Sources */,
+				F1DF0217000000000000000F /* NearbyView.swift in Sources */,
+				F1DF02170000000000000010 /* WidgetTests.swift in Sources */,
 				985542C455EF412A44CD269F /* OfflineTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
