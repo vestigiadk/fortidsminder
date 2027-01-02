@@ -27,19 +27,26 @@ test("kun fortidsminder er uden kirker", async ({ page }) => {
   await expect(page.getByText("6 fortidsminder på kortet")).toBeVisible();
 });
 
-test("kirken har et link til Danmarks Kirker og intet byggeår", async ({ page }) => {
+test("kirken har datering, websted og et link til Danmarks Kirker", async ({ page }) => {
   await start(page, "/fortidsminde/1500000001");
   const article = page.getByRole("article");
   await expect(article.getByRole("heading", { name: "Thorsager Kirke" })).toBeVisible();
   await expect(article.getByText(/^(fortidsminde|fredet bygning|kirke)$/i)).toHaveCount(0);
-  await expect(article).not.toContainText("Byggeår");
-  await expect(article).not.toContainText("Historisk tid");
+  await expect(article).toContainText("Middelalder, 1066–1536");
+  await expect(article.getByRole("link", { name: "Kirkens websted" })).toHaveAttribute("href", "https://www.thorsagerkirke.dk");
   await expect(article.getByRole("link", { name: /Danmarks Kirker, Nationalmuseet/ })).toHaveAttribute("href", "https://danmarkskirker.natmus.dk/Home/GetChurch/9000");
   await expect(article).not.toContainText("officielle registrering");
   await expect(article).not.toContainText("må ikke ændres");
   await page.waitForFunction(() => document.getAnimations().every((a) => !(a instanceof CSSTransition) || a.playState !== "running"));
   const { violations } = await new AxeBuilder({ page }).analyze();
   expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(", ")}`)).toEqual([]);
+});
+
+test("en kirke uden kendt byggetid viser ingen datering", async ({ page }) => {
+  await start(page, "/fortidsminde/1500000002");
+  const article = page.getByRole("article");
+  await expect(article.getByRole("link", { name: "Sognets side på sogn.dk" })).toHaveAttribute("href", "https://sogn.dk/bregnet");
+  await expect(article).not.toContainText("Historisk tid");
 });
 
 test("et kors på kortet åbner kirken", async ({ page }) => {

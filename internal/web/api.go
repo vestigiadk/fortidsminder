@@ -56,6 +56,7 @@ type apiMonumentDetails struct {
 	Access         *apiAccess   `json:"access,omitempty"`
 	Building       *apiBuilding `json:"building,omitempty"`
 	Municipality   string       `json:"municipality,omitempty"`
+	Website        string       `json:"website,omitempty"`
 }
 
 type apiBuilding struct {
@@ -251,9 +252,9 @@ func (s *server) apiMonument(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	responsible := museum.Lookup(m.Museum)
-	res := apiMonumentDetails{summary(m), responsible.Name, responsible.URL, m.SiteNo, m.ProtectionID, m.ProtectionZone, m.SourceURL, make([]apiArticle, len(extras.Articles)), accessOf(extras.Access), (*apiBuilding)(extras.Building), ""}
+	res := apiMonumentDetails{summary(m), responsible.Name, responsible.URL, m.SiteNo, m.ProtectionID, m.ProtectionZone, m.SourceURL, make([]apiArticle, len(extras.Articles)), accessOf(extras.Access), (*apiBuilding)(extras.Building), "", ""}
 	if extras.Church != nil {
-		res.Municipality = extras.Church.Municipality
+		res.Municipality, res.Website = extras.Church.Municipality, extras.Church.Website
 	}
 	for i, a := range extras.Articles {
 		res.Articles[i] = apiArticle(a)

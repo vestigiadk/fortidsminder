@@ -52,6 +52,7 @@ const (
 // Church er det, vi kun ved om kirker.
 type Church struct {
 	Municipality string `json:",omitempty"`
+	Website      string `json:",omitempty"` // kirkens eget websted eller sognets side på sogn.dk
 }
 
 // Building er det, vi kun ved om fredede bygninger.

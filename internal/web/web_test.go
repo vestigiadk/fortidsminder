@@ -60,7 +60,7 @@ func (f *fake) Extras(context.Context, int) (store.Extras, error) {
 		Articles: []wfs.Article{{Title: "Kraghøj", URL: "https://trap.lex.dk/Kraghøj"}},
 		Access:   &wfs.Access{Parking: near, Toilet: near, WheelchairToilet: near, Site: &wfs.Site{Name: "Kraghøj", Wheelchair: "no"}},
 		Building: &wfs.Building{Municipality: "Skive", Address: "Vej 1", Home: true},
-		Church:   &wfs.Church{Municipality: "Vejle"},
+		Church:   &wfs.Church{Municipality: "Vejle", Website: "https://sogn.dk/hover"},
 	}, f.err
 }
 func (f *fake) Points(context.Context, store.Filter) ([]store.Point, error) {
