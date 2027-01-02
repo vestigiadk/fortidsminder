@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page } from "@playwright/test";
-import { mockApi, neighbours, test } from "./api";
+import { buildings, churches, mockApi, neighbours, test } from "./api";
 
 const isMobile = () => test.info().project.name === "mobil";
 
@@ -434,6 +434,27 @@ test("guiden siger, når den ikke kender forholdene", async ({ page }) => {
   await expect(visit).toContainText("Vi kender ingen parkeringsplads inden for 1 km.");
   await expect(visit).toContainText("Vi kender intet offentligt toilet inden for 2 km.");
   await expect(visit).toContainText("Vi ved ikke, om stedet er tilgængeligt med kørestol.");
+});
+
+test("guiden siger, hvornår solen går ned eller står op ved et fortidsminde", async ({ page }) => {
+  const visit = page.getByRole("region", { name: "Før du tager afsted" });
+  await page.clock.install({ time: "2027-01-02T04:00:00+01:00" });
+  await start(page, "/fortidsminde/3");
+  await expect(visit).toContainText("Solen er ikke stået op endnu. Den står op kl. 08.50.");
+  // Siden følger med, når den står åben.
+  await page.clock.fastForward("05:00:00");
+  await expect(visit).toContainText("Solen går ned kl. 15.52.");
+  await page.clock.fastForward("08:00:00");
+  await expect(visit).toContainText("Solen er gået ned. Den står op igen i morgen kl. 08.50.");
+});
+
+test("guiden viser ikke solens tider ved kirker og fredede bygninger", async ({ page }) => {
+  for (const [extra, name] of [[churches, "Thorsager Kirke"], [buildings, "Rosenholm Mølle"]] as const) {
+    await start(page, `/fortidsminde/${extra[0]!.id}`, extra);
+    await expect(page.getByRole("heading", { name })).toBeVisible();
+    await expect(page.getByRole("region", { name: "Før du tager afsted" })).toBeVisible();
+    await expect(page.getByText(/Solen (går|er)/)).toHaveCount(0);
+  }
 });
 
 test("detaljevisningen linker til det ansvarlige museum", async ({ page }) => {

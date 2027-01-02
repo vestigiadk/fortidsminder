@@ -92,6 +92,11 @@ export function About({ onBack }: { onBack: () => void }) {
           Oplysningerne kommer fra <Link href="https://www.openstreetmap.org/copyright">OpenStreetMaps bidragydere</Link> (<Link href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</Link>) og fra GeoFA, hvor kommuner og Naturstyrelsen registrerer friluftsfaciliteter. Data fra GeoFA: <Link href="https://www.geodanmark.dk/home/vejledninger/vilkaar-for-data-anvendelse/">@geodanmark</Link> (<Link href="https://creativecommons.org/licenses/by/4.0/deed.da">CC BY 4.0</Link>). Er kilderne uenige om et toilet, viser guiden den dårligste vurdering. Kørestolsadgang er kun vurderet for ganske få fortidsminder.
         </Typography>
       </Section>
+      <Section title="Solopgang og solnedgang">
+        <Typography>
+          De færreste fortidsminder er oplyst. Derfor viser guiden, hvornår solen går ned ved stedet, eller hvornår den står op igen, hvis den er gået ned. Din egen enhed beregner tidspunktet ud fra fortidsmindets placering. Det kan være et par minutter forkert, og bakker og skov kan gøre det mørkt tidligere.
+        </Typography>
+      </Section>
       <Section title="Byer, øer og kommuner">
         <Typography>
           Når du søger, foreslår guiden også byer, øer og kommuner. Listen kommer fra <Link href="https://www.openstreetmap.org/copyright">OpenStreetMaps bidragydere</Link> (<Link href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL</Link>) og ligger på Find Fortidens egen server, så dine søgninger ikke sendes videre til andre.

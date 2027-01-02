@@ -1,10 +1,11 @@
 import { Box, Link as MuiLink, Typography } from "@mui/material";
-import { CarIcon, ToiletIcon, WheelchairIcon } from "@phosphor-icons/react";
-import { type ReactNode, useEffect } from "react";
+import { CarIcon, SunHorizonIcon, ToiletIcon, WheelchairIcon } from "@phosphor-icons/react";
+import { type ReactNode, useEffect, useState } from "react";
 import type { components } from "../api/schema";
-import { formatDistance } from "../geo";
+import { formatDistance, type Position } from "../geo";
 import { setHovered, showsOnMap, type Spot } from "../hovered";
 import { placeLink } from "../maps";
+import { describeSun } from "../sun";
 
 type Access = components["schemas"]["Access"];
 type Facility = components["schemas"]["Facility"];
@@ -12,14 +13,15 @@ type Facility = components["schemas"]["Facility"];
 const toiletStatus = { yes: "egnet til kørestol", limited: "delvist egnet til kørestol", no: "ikke egnet til kørestol" };
 const siteStatus = { yes: "egnet", limited: "delvist egnet", no: "ikke egnet" };
 
-/** Parkering, toiletter og kørestolsadgang. Det, vi ikke ved, siger vi, at vi ikke ved. */
-export function Visit({ access }: { access: Access }) {
+/** Dagslys, parkering, toiletter og kørestolsadgang. Det, vi ikke ved, siger vi, at vi ikke ved. */
+export function Visit({ access, unlit }: { access: Access; /** Stedet er sjældent oplyst, så man skal nå det, mens det er lyst. */ unlit?: Position }) {
   const { parking, toilet, wheelchairToilet, site } = access;
   useEffect(() => () => setHovered(undefined), []);
   return (
     <Box component="section" aria-labelledby="visit">
       <Typography variant="h2" id="visit" sx={{ mt: 3 }}>Før du tager afsted</Typography>
       <Box component="ul" sx={{ listStyle: "none", p: 0, m: 0, mt: 1, display: "grid", gap: 1.5 }}>
+        {unlit && <Row icon={<SunHorizonIcon size={22} aria-hidden />}><Sun place={unlit} /></Row>}
         <Row icon={<CarIcon size={22} aria-hidden />}>
           {parking ? <Place kind="parking" label="Parkering" facility={parking} /> : "Vi kender ingen parkeringsplads inden for 1 km."}
         </Row>
@@ -40,6 +42,16 @@ export function Visit({ access }: { access: Access }) {
       </Typography>
     </Box>
   );
+}
+
+function Sun({ place }: { place: Position }) {
+  const [now, setNow] = useState(Date.now);
+  // Siden kan stå åben hen over solnedgang.
+  useEffect(() => {
+    const timer = setInterval(() => setNow(Date.now()), 60_000);
+    return () => clearInterval(timer);
+  }, []);
+  return describeSun(place, now);
 }
 
 const Row = ({ icon, children }: { icon: ReactNode; children: ReactNode }) => (
