@@ -13,6 +13,7 @@ const platform = () => {
 /**
  * geo-navigation: åbner den kortapp, man selv har valgt, men findes først i iOS 18.4. Det gør Iterator også, og i
  * modsætning til versionsnummeret kan det ses ens på iPhone, iPad og i appen. Ældre telefoner får Apples kort.
+ * Linket har intet felt til stedets navn, og et navn i stedet for koordinaterne ville blive slået op et forkert sted.
  */
 const ownMapApp = () => "Iterator" in window;
 

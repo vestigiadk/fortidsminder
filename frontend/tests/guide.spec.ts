@@ -619,6 +619,27 @@ test("parkering og toiletter vises under fortidsmindet, mens detaljerne er åbne
   await expect(spots).toHaveCount(0);
 });
 
+test("et tryk på parkeringen på kortet spørger, før der vises vej", async ({ page }) => {
+  await start(page, "/fortidsminde/1#15.0/55.7560/9.4200");
+  const spot = page.getByRole("button", { name: "Parkering 180 m væk. Find vej" });
+  const dialog = page.getByRole("dialog", { name: "Vil du finde vej hertil?" });
+  await spot.click();
+  await expect(dialog).toContainText("Parkering 180 m fra Store Jellingsten.");
+  await expect(dialog.getByRole("link", { name: "Find vej" })).toHaveAttribute("href", /directions.*55\.75700/);
+  await accessible(page);
+  await dialog.getByRole("button", { name: "Annullér" }).click();
+  await expect(dialog).toHaveCount(0);
+  // Trykket må ikke også vælge et sted under knappen.
+  await expect(page).toHaveURL(/\/fortidsminde\/1[#?]/);
+  // Tastaturet virker som et tryk.
+  await spot.focus();
+  await page.keyboard.press("Enter");
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toHaveCount(0);
+  await expect(spot).toBeFocused();
+});
+
 const searchField = (page: Page) => page.getByRole("combobox", { name: "Søg efter steder" });
 
 test("en by kan vælges i søgefeltet og flytter kortet", async ({ page }) => {

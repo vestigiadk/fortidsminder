@@ -29,7 +29,7 @@ import { WorthButton } from "./components/Worth";
 import { groupRows, groupsInView, membersIn } from "./groups";
 import { at, denmark, distance, formatCount, type Position, writeView } from "./geo";
 import { choiceOf, historic, historicOther, prehistoric, prehistoricOther } from "./periods";
-import type { Spot } from "./hovered";
+import type { Facility } from "./components/MapView";
 import { type LayerId, layerOf } from "./layers";
 import { follow, locate, type LocateProblem, locateProblems } from "./locate";
 import { useOnline } from "./offline";
@@ -269,10 +269,10 @@ export function App() {
     if (!isList || Date.now() >= s.until || el.scrollTop >= s.to - 1) scrollBack.current = undefined;
   });
   useEffect(() => { if (ready && selected) showOnMap(selected.lon, selected.lat, atLeast(14)); }, [ready, selected, showOnMap]);
-  const spots = useMemo<Spot[]>(() => {
+  const spots = useMemo<Facility[]>(() => {
     if (!selected?.access) return [];
     const { parking, toilet, wheelchairToilet } = selected.access;
-    return [toilet && { kind: "toilet" as const, ...toilet }, wheelchairToilet && { kind: "toilet" as const, ...wheelchairToilet }, parking && { kind: "parking" as const, ...parking }].filter((s) => !!s);
+    return [toilet && { kind: "toilet" as const, label: "Toilet", ...toilet }, wheelchairToilet && { kind: "toilet" as const, label: "Toilet egnet til kørestol", ...wheelchairToilet }, parking && { kind: "parking" as const, label: "Parkering", ...parking }].filter((s) => !!s);
   }, [selected]);
 
   const nearby = !!position;
