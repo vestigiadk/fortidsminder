@@ -21,8 +21,9 @@ const (
 	firstID = 1_500_000_000
 	maxID   = math.MaxInt32 - firstID
 
-	// dating gælder alle kirkerne og lægger dem under historisk tid i periodefilteret.
-	dating = "Historisk tid"
+	// unknown er dateringen, når byggetiden ikke er kendt fra en pålidelig kilde. Den lægger kirken under
+	// historisk tid i periodefilteret.
+	unknown = "Historisk tid"
 
 	museum   = "https://danmarkskirker.natmus.dk/Home/GetChurch/"
 	lex      = "https://lex.dk/"
@@ -30,8 +31,8 @@ const (
 )
 
 // churches.csv er et gennemgået udtræk fra Wikidata (CC0). Kolonnerne er nummeret i Wikidata, navn, guidens egen
-// type, kommune, bredde, længde, nummeret i Nationalmuseets Danmarks Kirker og Lex-id. Byggeår er ikke med, før der
-// er fundet en pålidelig kilde.
+// type, kommune, bredde, længde, nummeret i Nationalmuseets Danmarks Kirker, Lex-id, datering og websted. Dateringen
+// er tom, »Middelalder« eller »Opført« og et årstal. README fortæller, hvor de to sidste kommer fra.
 //
 //go:embed churches.csv
 var list []byte
@@ -52,7 +53,11 @@ func All() []wfs.Monument {
 		if errID != nil || errLat != nil || errLon != nil || id < 1 || id > maxID {
 			panic(fmt.Sprintf("churches.csv: ugyldig linje %v", row))
 		}
-		m := wfs.Monument{ID: firstID + id, SiteNo: "Q" + row[0], Name: row[1], Type: row[2], Dating: dating, URL: wikidata + row[0], Church: &wfs.Church{Municipality: row[3]}}
+		dating := row[8]
+		if dating == "" {
+			dating = unknown
+		}
+		m := wfs.Monument{ID: firstID + id, SiteNo: "Q" + row[0], Name: row[1], Type: row[2], Dating: dating, URL: wikidata + row[0], Church: &wfs.Church{Municipality: row[3], Website: row[9]}}
 		m.X, m.Y = geo.UTM32(lat, lon)
 		if row[6] != "" {
 			m.Articles = append(m.Articles, wfs.Article{Title: row[1], URL: museum + row[6]})

@@ -35,9 +35,9 @@ export const buildings: Monument[] = [
   { id: 1000000002, name: "Ryomgård", type: "Herregård", dating: "Ældste del opført 1520", period: "Middelalder", lon: 10.5, lat: 56.38, visit: "outside" },
 ];
 
-/** To kirker. De har ikke noget byggeår. */
+/** To kirker: en fra middelalderen og en, hvor byggetiden er ukendt. */
 export const churches: Monument[] = [
-  { id: 1500000001, name: "Thorsager Kirke", type: "Rundkirke", dating: "Historisk tid", period: "Historisk tid, uspecificeret", lon: 10.46, lat: 56.34, church: true },
+  { id: 1500000001, name: "Thorsager Kirke", type: "Rundkirke", dating: "Middelalder", period: "Middelalder", lon: 10.46, lat: 56.34, church: true },
   { id: 1500000002, name: "Bregnet Kirke", type: "Kirkebygning", dating: "Historisk tid", period: "Historisk tid, uspecificeret", lon: 10.49, lat: 56.29, church: true },
 ];
 
@@ -103,7 +103,7 @@ export async function mockApi(page: Page, extra: Monument[] = []) {
     if (id) {
       const m = all.find((x) => x.id === id);
       if (!m) return route.fulfill({ status: 404, json: { title: "Not Found", status: 404, detail: "Findes ikke." } });
-      return route.fulfill({ json: { ...m, museum: "Vejlemuseerne", museumUrl: id === 1 ? "https://www.vejlemuseerne.dk/" : undefined, siteNo: "170905-1", protectionId: "2909", protectionZone: true, sourceUrl: "https://kulturarv.slks.dk/lokaliteter/1", articles: id === 1 ? articles : m.church ? [{ title: m.name, url: "https://danmarkskirker.natmus.dk/Home/GetChurch/9000" }] : [], access: access[id], ...(m.church && { museum: "", municipality: "Syddjurs", sourceUrl: "https://www.wikidata.org/wiki/Q1" }), ...(m.visit && { museum: "", building: { municipality: "Syddjurs", ...(m.visit === "inside" ? { address: "Møllevej 1" } : { home: true }) } }) } satisfies components["schemas"]["MonumentDetails"] });
+      return route.fulfill({ json: { ...m, museum: "Vejlemuseerne", museumUrl: id === 1 ? "https://www.vejlemuseerne.dk/" : undefined, siteNo: "170905-1", protectionId: "2909", protectionZone: true, sourceUrl: "https://kulturarv.slks.dk/lokaliteter/1", articles: id === 1 ? articles : m.church ? [{ title: m.name, url: "https://danmarkskirker.natmus.dk/Home/GetChurch/9000" }] : [], access: access[id], ...(m.church && { museum: "", municipality: "Syddjurs", website: id === 1500000001 ? "https://www.thorsagerkirke.dk" : "https://sogn.dk/bregnet", sourceUrl: "https://www.wikidata.org/wiki/Q1" }), ...(m.visit && { museum: "", building: { municipality: "Syddjurs", ...(m.visit === "inside" ? { address: "Møllevej 1" } : { home: true }) } }) } satisfies components["schemas"]["MonumentDetails"] });
     }
     return route.fulfill({ json: { total: hits.length, page: 1, pageSize: 50, items: hits } satisfies components["schemas"]["MonumentPage"] });
   });

@@ -52,7 +52,7 @@ export function About({ onBack }: { onBack: () => void }) {
           Guiden viser {formatCount(churches)} kirker. Når du zoomer ind på kortet, er de kors. Navne, placering og links kommer fra <Link href="https://www.wikidata.org/">Wikidata</Link>. Nogle få fredede kirker står i stedet under fredede bygninger, og kirkeruiner og kirketomter under fortidsminder.
         </Typography>
         <Typography>
-          Guiden viser ikke, hvornår kirkerne er bygget, fordi vi endnu ikke har fundet en pålidelig kilde. Du finder dem derfor ved at vælge hele historisk tid, men ikke under middelalder eller nyere tid. Den grundige beskrivelse finder du i Nationalmuseets værk <Link href="https://danmarkskirker.natmus.dk/">Danmarks Kirker</Link>, som guiden linker til, når kirken er med dér. Ser du en fejl, må du gerne skrive til <Link href={`mailto:${contact}`}>{contact}</Link>.
+          Byggetiden kommer fra Bygnings- og Boligregistret (BBR) og er sammenholdt med andre kilder. Middelalderkirker står uden årstal, fordi registerets år for dem er skøn. Mangler byggetiden, er vi ikke sikre på den, og så finder du kirken ved at vælge hele historisk tid. Links til kirkernes websteder kommer fra <Link href="https://sogn.dk/">sogn.dk</Link>. Den grundige beskrivelse finder du i Nationalmuseets værk <Link href="https://danmarkskirker.natmus.dk/">Danmarks Kirker</Link>, som guiden linker til, når kirken er med dér. Ser du en fejl, må du gerne skrive til <Link href={`mailto:${contact}`}>{contact}</Link>.
         </Typography>
       </Section>}
       <Section title="Værd at besøge">

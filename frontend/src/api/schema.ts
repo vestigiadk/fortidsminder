@@ -326,7 +326,7 @@ export interface components {
          * @enum {string}
          */
         Visit: "inside" | "outside";
-        /** @description Om stedet er fra guidens egen liste over kirker. Byggeåret er ikke med, så dateringen er altid »Historisk tid«. */
+        /** @description Om stedet er fra guidens egen liste over kirker. Dateringen er »Middelalder«, »Opført« og et årstal eller »Historisk tid«, når byggetiden er ukendt. */
         Church: boolean;
         /** @description Findes kun for fredede bygninger */
         Building: {
@@ -366,6 +366,8 @@ export interface components {
             building?: components["schemas"]["Building"];
             /** @description Kirkens kommune. Findes kun for kirker. */
             municipality?: string;
+            /** @description Kirkens eget websted eller sognets side på sogn.dk. Findes kun for kirker, og mangler, når det er ukendt. */
+            website?: string;
         };
         /** @description Forhold ved et besøg. Mangler et felt, er det ukendt, eller der er intet i nærheden. */
         Access: {

@@ -1,5 +1,5 @@
 import { Box, Button, Link as MuiLink, Skeleton, Typography } from "@mui/material";
-import { ArrowLeftIcon, ArrowSquareOutIcon, BookOpenTextIcon, NavigationArrowIcon } from "@phosphor-icons/react";
+import { ArrowLeftIcon, ArrowSquareOutIcon, BookOpenTextIcon, GlobeIcon, NavigationArrowIcon } from "@phosphor-icons/react";
 import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ApiError, type MonumentDetails, noFilters, registerOf, useMonument, usePoints } from "../api/client";
 import { describeDating } from "../datings";
@@ -7,7 +7,7 @@ import { at, distance } from "../geo";
 import { articleAbout, KindIcon } from "../kinds";
 import { useOnline } from "../offline";
 import { directionsLink, osmUrl, usesMapApp } from "../maps";
-import { periodOf } from "../periods";
+import { historicOther, periodOf } from "../periods";
 import { frontTitle, nounFor, siteName } from "../site";
 import { type Message, MessageBar, MineButtons } from "./Mine";
 import { MonumentList, Notice } from "./ResultList";
@@ -92,13 +92,18 @@ export function Details({ id, onBack, onShow }: { id: number; /** Uden onBack st
           <Box>
             {!m.church && <Typography variant="body2" color="text.secondary" sx={{ "&::first-letter": { textTransform: "uppercase" } }}>{nounFor(registerOf(m), 1)}</Typography>}
             <Typography sx={{ fontWeight: 600 }}>{m.type}</Typography>
-            {!m.church && <Typography color="text.secondary">{building ? m.dating : describeDating(m.dating, m.period)}</Typography>}
+            {(!m.church || m.period !== historicOther.name) && <Typography color="text.secondary">{building || m.dating.startsWith("Opført") ? m.dating : describeDating(m.dating, m.period)}</Typography>}
           </Box>
         </Box>
         <Marks attraction={m.attraction} sign={m.sign} visit={m.visit} />
         {article && (
           <MuiLink href={article.url} target="_blank" rel="noreferrer" sx={{ display: "inline-flex", alignItems: "center", gap: 1.25, mt: 1, minHeight: 44 }}>
             <BookOpenTextIcon size={22} aria-hidden style={{ flexShrink: 0 }} />Læs om {article.about} på Lex
+          </MuiLink>
+        )}
+        {m.website && (
+          <MuiLink href={m.website} target="_blank" rel="noreferrer" sx={{ display: "flex", width: "fit-content", alignItems: "center", gap: 1.25, mt: article ? 0 : 1, minHeight: 44 }}>
+            <GlobeIcon size={22} aria-hidden style={{ flexShrink: 0 }} />{new URL(m.website).hostname === "sogn.dk" ? "Sognets side på sogn.dk" : "Kirkens websted"}
           </MuiLink>
         )}
         <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.75, mt: 2.5, "& .MuiButton-root": { px: 1.25 }, "& .MuiButton-startIcon": { mr: 0.75 } }}>

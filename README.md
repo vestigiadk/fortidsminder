@@ -88,14 +88,17 @@ Styrelsen [skriver](https://slks.dk/omraader/kulturarv/databaserne/rettigheder-t
 - **Hjem:** adressen vises ikke, og de er kun med i »Værd at besøge«, hvis stedet kan besøges.
 - **Id** er sagens nummer plus en milliard, så de ikke støder sammen med fortidsmindernes.
 
-### Kirker (Wikidata og Danmarks Kirker)
+### Kirker (Wikidata, BBR, Danmarks Kirker og sogn.dk)
 
 Kirkerne ligger i `internal/church/churches.csv` og følger med programmet, så importen ikke afhænger af en kilde mere. Opgjort 2. januar 2027.
 
 - **Wikidata** (CC0) har leveret navn, kommune, punkt og Lex-id. Udtrækket er de emner i Danmark, der er en kirke eller en undertype.
 - **Udeladt:** kirker, der er revet ned eller solgt, og steder, der ikke kunne genfindes i OpenStreetMap og ikke blev bekræftet på anden måde. Kirker, der allerede er med som fredede bygninger, er ikke med to gange.
-- **Byggeår** er ikke med, før der er fundet en pålidelig kilde. Alle kirker hører derfor under »Historisk tid, uspecificeret« i periodefilteret.
-- **[Danmarks Kirker](https://danmarkskirker.natmus.dk/)** er Nationalmuseets værk og dækker cirka to tredjedele af landets kirker. Guiden linker til kirkens side og henter intet derfra. Linkene er fundet ud fra navn og postnummer.
+- **Datering** er enten »Middelalder«, »Opført« og et årstal eller tom. De tomme hører under »Historisk tid, uspecificeret« i periodefilteret. Kilderne er:
+  - **[BBR](https://datafordeler.dk/vejledning/brugervilkaar/bygnings-og-boligregistret-bbr/)** (CC BY 4.0), hentet én gang fra Datafordeleren: den største bygning inden for 60 meter. År før 1536 er skøn og vises kun som »Middelalder«. Nyere år er tit en ombygning af en ældre kirke, så de er kun med, når Wikipedia eller Wikidata har samme år, højst tre fra.
+  - **Danmarks Kirker:** er de to uenige, eller mangler der et år, er dateringen læst i indledningen til kirkens artikel. Årstallet er indvielsen eller det år, kirken stod færdig.
+- **Websted** kommer fra [sogn.dk](https://sogn.dk/), hentet én gang. Svarede adressen ikke den dag, eller førte den til noget andet end en kirke, for eksempel reklamer på et opgivet domæne, linker guiden til sognets side på sogn.dk.
+- **[Danmarks Kirker](https://danmarkskirker.natmus.dk/)** er Nationalmuseets værk og dækker cirka to tredjedele af landets kirker. Guiden linker til kirkens side og gengiver ikke andet end dateringen. Linkene er fundet ud fra navn og postnummer.
 - **Id** er nummeret i Wikidata plus 1,5 milliarder. Behold derfor nummeret, hvis en kirke rettes, så gemte steder ikke forsvinder.
 
 Listen vedligeholdes i hånden. En rettelse vises efter næste import.
