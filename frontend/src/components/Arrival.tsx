@@ -7,11 +7,11 @@ import { decline, isDeclined, useMine } from "../mine";
 import { type Message, MessageBar, useToggle } from "./Mine";
 
 /** Så tæt på regner vi med, at man er ved stedet. Registeret har kun ét punkt, også for store anlæg. */
-const reach = 75;
+const reach = 20;
 /** Er placeringen mere usikker end det, kan den ikke bruges til at udpege et sted. */
 const accurate = 50;
 /** Så længe skal man have været der, så man ikke bliver spurgt, mens man kører forbi. */
-const stay = 15_000;
+const stay = 5_000;
 /** Så langt væk er spørgsmålet ikke længere relevant. */
 const gone = 500;
 

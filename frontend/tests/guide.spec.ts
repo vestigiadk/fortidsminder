@@ -816,7 +816,7 @@ test("besøgte steder kan vises alene, skjules og vises igen", async ({ page }) 
 /** Står ved Poskær Stenhus. */
 async function atPoskaer(page: Page, path = "/", extra: Parameters<typeof mockApi>[1] = []) {
   await page.context().grantPermissions(["geolocation"]);
-  await page.context().setGeolocation({ latitude: 56.2302, longitude: 10.5 });
+  await page.context().setGeolocation({ latitude: 56.2301, longitude: 10.5 });
   await page.clock.install();
   return start(page, path, extra);
 }
@@ -824,7 +824,7 @@ const question = (page: Page) => page.getByRole("status").filter({ hasText: "Du 
 /** Venter, til placeringen er fundet, og lader så tiden gå. */
 async function wait(page: Page) {
   await page.waitForTimeout(1000);
-  await page.clock.runFor(16_000);
+  await page.clock.runFor(6_000);
 }
 
 test("guiden foreslår at markere et sted som besøgt, når man har været der lidt", async ({ page }) => {
@@ -845,7 +845,7 @@ test("guiden foreslår at markere et sted som besøgt, når man har været der l
   await wait(page);
   await expect(page.getByRole("button", { name: "Gemt 1" })).toBeVisible();
   await expect(question(page)).toHaveCount(0);
-  expect(seen.filter((u) => u.includes("56.2302"))).toEqual([]);
+  expect(seen.filter((u) => u.includes("56.2301"))).toEqual([]);
 });
 
 test("beskeder ligger fri af telefonens statuslinje og bundkant", async ({ page }, info) => {
@@ -886,6 +886,17 @@ test("man bliver ikke spurgt om et sted, man har besøgt, eller som man kører f
   await context.setGeolocation({ latitude: 56.27, longitude: 10.6 });
   await wait(page);
   await expect(question(page)).toHaveCount(0);
+});
+
+test("man bliver først spurgt, når man er helt henne ved stedet", async ({ page, context }) => {
+  await atPoskaer(page);
+  await context.setGeolocation({ latitude: 56.2303, longitude: 10.5 }); // 33 meter fra
+  await page.reload();
+  await wait(page);
+  await expect(question(page)).toHaveCount(0);
+  await context.setGeolocation({ latitude: 56.2301, longitude: 10.5 }); // 11 meter fra
+  await wait(page);
+  await expect(question(page)).toContainText("Poskær Stenhus");
 });
 
 test("en usikker placering giver intet forslag", async ({ page, context }) => {
