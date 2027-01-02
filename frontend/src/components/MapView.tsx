@@ -12,6 +12,7 @@ import { baseLayers, firstName, ground, mapStyle } from "../mapStyle";
 import { KindIcon } from "../kinds";
 import type { LayerId } from "../layers";
 import { colorOnDark, periodColors, periodColorsOnDark, periodOf } from "../periods";
+import { shapeImage, shapePoints, shapeSize } from "../shapes";
 import { ink, themeColor } from "../theme";
 import { loadTile } from "../tiles";
 import { useDark } from "./Appearance";
@@ -34,29 +35,14 @@ const marked = ["any", ["has", "attraction"], ["has", "sign"]];
 const radius = (r: number, extra: number) => ["case", marked, r + extra, r] as unknown as number;
 // Parkering og toiletter er til hjælp og må ikke tage opmærksomheden fra fortidsminderne.
 const quiet = "#61716c";
-// Fredede bygninger er firkanter og kirker er kors, så de kan kendes fra fortidsminderne uden at få en farve, der ligner en periode.
-const isBuilding = ["has", "visit"] as never;
-const isChurch = ["has", "church"] as never;
-const square = "building";
-const cross = "church";
-const squareSize = 48;
-/** En firkant eller et latinsk kors som afstandsfelt. Med lige lange arme ville et rødt kors ligne Røde Kors. Så kan figuren få periodens farve og en skarp kant i alle størrelser. 192 er selve kanten, og hvert punkt er 32 trin. */
-function shapeImage(shape: "square" | "cross") {
-  const data = new Uint8ClampedArray(squareSize * squareSize * 4);
-  const half = squareSize / 2 - 10;
-  for (let y = 0; y < squareSize; y++) for (let x = 0; x < squareSize; x++) {
-    const distance = (w: number, h: number, up = 0) => {
-      const [dx, dy] = [Math.abs(x + 0.5 - squareSize / 2) - w, Math.abs(y + 0.5 - squareSize / 2 + up) - h];
-      return Math.hypot(Math.max(dx, 0), Math.max(dy, 0)) + Math.min(Math.max(dx, dy), 0);
-    };
-    const outside = shape === "square" ? distance(half, half) : Math.min(distance(4, half + 3), distance(half - 3, 4, 5));
-    data[(y * squareSize + x) * 4 + 3] = 192 - outside * 32;
-  }
-  return { width: squareSize, height: squareSize, data };
-}
-/** Firkantens størrelse, når siden skal være lige så lang som en cirkel med den radius er bred. */
-const scale = (r: number) => (2 * r * 0.92) / (squareSize - 20);
-const hitLayers = ["points", "buildings", "churches"];
+const isBuilding = ["has", "visit"];
+const isChurch = ["has", "church"];
+/** Længere ude er der ikke plads til symboler, og alle steder er prikker. */
+const symbolZoom = 11.5;
+const registers: Register[] = ["monuments", "buildings", "churches"];
+/** Symbolets størrelse, når det skal være lige så bredt som en cirkel med den radius. */
+const scale = (r: number, extra: number) => ["case", marked, (2 * (r + extra)) / shapeSize, (2 * r) / shapeSize] as unknown as number;
+const hitLayers = ["points", "symbols"];
 
 type Props = {
   layer: LayerId | undefined;
@@ -125,7 +111,7 @@ export default function MapView({ layer, points, selected, spots, position, over
   return (
     <Map ref={mapRef} mapStyle={style} attributionControl={false} maxZoom={18} minZoom={4} dragRotate={false} touchPitch={false}
       initialViewState={readView(window.location.hash || firstHash) ?? { bounds: denmark, fitBoundsOptions: { padding: overlaid ? { top: 120, right: 8, left: 8, bottom: 64 } : 24 } }}
-      onLoad={(e) => { canvas.current = e.target.getCanvas(); canvas.current.setAttribute("aria-label", "Kort over fortidsminder, fredede bygninger og kirker. Brug listen for at vælge med tastaturet."); e.target.touchZoomRotate.disableRotation(); e.target.addImage(square, shapeImage("square"), { sdf: true }); e.target.addImage(cross, shapeImage("cross"), { sdf: true }); setLoaded(true); report(); onReady(); }}
+      onLoad={(e) => { canvas.current = e.target.getCanvas(); canvas.current.setAttribute("aria-label", "Kort over fortidsminder, fredede bygninger og kirker. Brug listen for at vælge med tastaturet."); e.target.touchZoomRotate.disableRotation(); for (const r of registers) e.target.addImage(r, shapeImage(r), { sdf: true }); setLoaded(true); report(); onReady(); }}
       onMoveEnd={report} onClick={click} interactiveLayerIds={hitLayers}
       onMouseEnter={() => { if (canvas.current) canvas.current.style.cursor = "pointer"; }}
       onMouseLeave={() => { if (canvas.current) canvas.current.style.cursor = ""; }}>
@@ -135,7 +121,7 @@ export default function MapView({ layer, points, selected, spots, position, over
         </Source>
       )}
       <Source id="monuments" type="geojson" data={data}>
-        <Layer id="points" type="circle" beforeId={firstName} filter={["!", ["any", isBuilding, isChurch]] as never}
+        <Layer id="points" type="circle" beforeId={firstName} maxzoom={symbolZoom}
           layout={{ "circle-sort-key": ["case", marked as never, 2, ["match", ["get", "period"], ["Oldtid, uspecificeret", "Udateret"], 0, 1]] }}
           paint={{
             "circle-color": colors.dots,
@@ -144,25 +130,16 @@ export default function MapView({ layer, points, selected, spots, position, over
             "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 8, grow / 3, 10, 0.75 + grow / 5, 13, 1.75],
             "circle-opacity": ["interpolate", ["linear"], ["zoom"], 6, 0.75, 10, 0.95],
           }} />
-        <Layer id="buildings" type="symbol" beforeId={firstName} filter={isBuilding}
+        <Layer id="symbols" type="symbol" beforeId={firstName} minzoom={symbolZoom}
           layout={{
-            "icon-image": square, "icon-allow-overlap": true, "icon-ignore-placement": true,
-            "icon-size": ["interpolate", ["exponential", 1.4], ["zoom"], 5, scale(1 + grow), 7, scale(1.7 + grow), 10, scale(4 + grow), 13, scale(7 + grow / 2), 17, scale(11)],
+            "icon-image": ["case", isChurch, "churches", isBuilding, "buildings", "monuments"] as never, "icon-allow-overlap": true, "icon-ignore-placement": true,
+            "symbol-sort-key": ["case", isChurch, 4, isBuilding, 3, marked, 2, ["match", ["get", "period"], ["Oldtid, uspecificeret", "Udateret"], 0, 1]] as never,
+            "icon-size": ["interpolate", ["exponential", 1.4], ["zoom"], 10, scale(4.8 + grow / 3, 1.6), 13, scale(8.3 + grow / 4, 1.8), 17, scale(12.9, 1.8)],
           }}
           paint={{
             "icon-color": colors.dots, "icon-halo-color": colors.edge,
-            "icon-halo-width": ["interpolate", ["linear"], ["zoom"], 8, grow / 3, 10, 0.75 + grow / 5, 13, 1.75],
-            "icon-opacity": ["interpolate", ["linear"], ["zoom"], 6, 0.75, 10, 0.95],
-          }} />
-        <Layer id="churches" type="symbol" beforeId={firstName} filter={isChurch}
-          layout={{
-            "icon-image": cross, "icon-allow-overlap": true, "icon-ignore-placement": true,
-            "icon-size": ["interpolate", ["exponential", 1.4], ["zoom"], 5, scale(1.2 * (1 + grow)), 7, scale(1.2 * (1.7 + grow)), 10, scale(1.2 * (4 + grow)), 13, scale(1.2 * (7 + grow / 2)), 17, scale(13.2)],
-          }}
-          paint={{
-            "icon-color": colors.dots, "icon-halo-color": colors.edge,
-            "icon-halo-width": ["interpolate", ["linear"], ["zoom"], 8, grow / 3, 10, 0.75 + grow / 5, 13, 1.75],
-            "icon-opacity": ["interpolate", ["linear"], ["zoom"], 6, 0.75, 10, 0.95],
+            "icon-halo-width": ["interpolate", ["linear"], ["zoom"], 10, 1, 13, 1.75],
+            "icon-opacity": 0.95,
           }} />
       </Source>
       <Source id="me" type="geojson" data={me}>
@@ -225,19 +202,19 @@ function FixedSpots({ spots, from }: { spots: Spot[]; from: Position }) {
   ));
 }
 
-const crossShape = "polygon(38% 0, 62% 0, 62% 24%, 84% 24%, 84% 48%, 62% 48%, 62% 100%, 38% 100%, 38% 48%, 16% 48%, 16% 24%, 38% 24%)";
-
 /** Det valgte fortidsminde og cirklen om det. HTML som de andre markører, så det kan ligge over dem. */
 function SelectedMarker({ at, period, register }: { at: Position; period: string; register: Register }) {
   const map = useMovingMap();
   const dark = useDark();
   if (!map) return null;
-  // Dækker kortets egen prik, som vokser med zoom.
-  const size = Math.min(28, Math.max(14, 18 + (map.getZoom() - 13) * 2.5));
+  // Dækker kortets eget symbol, som vokser med zoom.
+  const size = Math.min(31, Math.max(18, 21 + (map.getZoom() - 13) * 2.5));
   return (
     <Marker longitude={at.lon} latitude={at.lat} style={{ pointerEvents: "none", zIndex: 5 }}>
       <Box data-testid="selected" sx={{ width: 42, height: 42, borderRadius: "50%", border: `4px solid ${themeColor("text-primary")}`, display: "grid", placeItems: "center" }}>
-        <Box sx={{ width: size, height: size, bgcolor: dark ? colorOnDark(periodOf(period).name) : periodOf(period).color, ...(register === "churches" ? { clipPath: crossShape } : { borderRadius: register === "buildings" ? 0.25 : "50%", border: `2px solid ${themeColor("background-raised")}` }) }} />
+        <svg width={size} height={size} viewBox={`0 0 ${shapeSize} ${shapeSize}`} overflow="visible" data-shape={register} aria-hidden>
+          <polygon points={shapePoints(register)} fill={dark ? colorOnDark(periodOf(period).name) : periodOf(period).color} stroke={themeColor("background-raised")} strokeWidth={4 * shapeSize / size} strokeLinejoin="round" paintOrder="stroke" />
+        </svg>
       </Box>
     </Marker>
   );

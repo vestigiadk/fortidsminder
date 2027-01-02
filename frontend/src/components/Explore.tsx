@@ -22,7 +22,7 @@ export function Explore({ types, onType }: { types: { name: string; count: numbe
   const counts = new Map(types.map((t) => [t.name, t.count]));
   return (
     <Box sx={{ pb: 2 }}>
-      <Typography sx={{ px: 2.5, pb: 1 }}>Hver prik er et fortidsminde, hver firkant en fredet bygning og hvert kors en kirke. Zoom ind, hvor du er nysgerrig, eller begynd her:</Typography>
+      <Typography sx={{ px: 2.5, pb: 1 }}>Hver prik er et sted. Zoom ind, hvor du er nysgerrig, så bliver fortidsminder til høje, fredede bygninger til huse og kirker til kors. Eller begynd her:</Typography>
       <Box component="ul" sx={{ listStyle: "none", m: 0, p: 0 }}>
         {ideas.filter(([type]) => counts.has(type)).map(([type, title, text]) => (
           <li key={type}>
