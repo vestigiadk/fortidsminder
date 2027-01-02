@@ -57,6 +57,8 @@ const access: Record<number, components["schemas"]["Access"]> = {
     site: { name: "Jellinghøjene", wheelchair: "limited" },
   },
   3: {},
+  1000000001: {},
+  1500000001: {},
 };
 
 const articles = [

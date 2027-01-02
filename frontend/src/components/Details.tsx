@@ -105,7 +105,7 @@ export function Details({ id, onBack, onShow }: { id: number; /** Uden onBack st
           <MineButtons id={m.id} onMessage={setMessage} />
         </Box>
         {usesMapApp() && <MuiLink href={osmUrl(m)} target="_blank" rel="noreferrer" variant="body2" sx={{ display: "inline-flex", alignItems: "center", minHeight: 44 }}>Vis på OpenStreetMap</MuiLink>}
-        {m.access && <Visit access={m.access} />}
+        {m.access && <Visit access={m.access} unlit={m.church || m.visit ? undefined : m} />}
         <Typography variant="body2" sx={{ mt: 2.5, borderLeft: `4px solid ${p.color}`, pl: 1.5 }}>
           {m.church ? "Kirken kan være låst eller i brug til gudstjeneste, bryllup eller begravelse. Tjek åbningstiderne hos sognet, og vis hensyn på kirkegården." : m.visit ? visitAdvice(m.visit, !!building?.home) : "Fortidsmindet er beskyttet og må ikke ændres eller beskadiges. Det kan ligge på privat grund, så følg skilte og adgangsregler."}
         </Typography>
