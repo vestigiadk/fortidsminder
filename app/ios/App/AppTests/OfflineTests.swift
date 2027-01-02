@@ -17,6 +17,8 @@ final class OfflineTests: XCTestCase {
             """, arguments: ["name": monument], in: nil, contentWorld: .page)
         // Siden skal kunne spørge appen om placeringen. Ellers spørger browseren én gang til.
         try await wait(page, "return !!(await Capacitor.Plugins.Geolocation.checkPermissions()).location")
+        // Siden skal kunne give widgetten mærkerne, og appen skal have adgang til det fælles lager. Siden selv gør det, når den åbnes.
+        try await wait(page, "await Capacitor.Plugins.Widget.mark({ gemt: [1], besoegt: [] }); return true")
         page.load(URLRequest(url: URL(string: "https://findfortiden.dk/fortidsminde/\(try XCTUnwrap(id))")!))
         try await wait(page, "return document.querySelector('article h1')?.textContent === name")
         try await wait(page, click("button", "textContent === 'Gem'"))
