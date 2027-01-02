@@ -33,7 +33,7 @@ const (
 	minLinked = 15000
 	// Normalt er cirka 2.600 seværdigheder eller har et skilt.
 	minMarked = 2000
-	// 1.173 fredede bygninger er godkendt i internal/building/approved.csv.
+	// 1.172 fredede bygninger er godkendt i internal/building/approved.csv.
 	minBuildings = 1000
 	// Listen i internal/church har knap 2.500.
 	minChurches = 2400

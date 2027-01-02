@@ -24,6 +24,10 @@ const (
 	// dating gælder alle kirkerne og lægger dem under historisk tid i periodefilteret.
 	dating = "Historisk tid"
 
+	cathedral = "Domkirke"
+	// roskilde er nummeret på Roskilde Domkirke, som har været på UNESCOs verdensarvsliste siden 1995.
+	roskilde = 209705
+
 	museum   = "https://danmarkskirker.natmus.dk/Home/GetChurch/"
 	lex      = "https://lex.dk/"
 	wikidata = "https://www.wikidata.org/wiki/Q"
@@ -53,6 +57,13 @@ func All() []wfs.Monument {
 			panic(fmt.Sprintf("churches.csv: ugyldig linje %v", row))
 		}
 		m := wfs.Monument{ID: firstID + id, SiteNo: "Q" + row[0], Name: row[1], Type: row[2], Dating: dating, URL: wikidata + row[0], Church: &wfs.Church{Municipality: row[3]}}
+		// Domkirkerne er sidestillet med registerets nationale seværdigheder. Det er guidens eget valg.
+		if m.Type == cathedral {
+			m.Attraction = "national"
+		}
+		if id == roskilde {
+			m.Attraction = "world"
+		}
 		m.X, m.Y = geo.UTM32(lat, lon)
 		if row[6] != "" {
 			m.Articles = append(m.Articles, wfs.Article{Title: row[1], URL: museum + row[6]})
