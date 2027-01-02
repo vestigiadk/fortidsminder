@@ -2,20 +2,20 @@ import type { Register } from "./api/client";
 
 type Point = [number, number];
 
-/** Punkter på en blød kurve (kubisk Bézier) fra a til d, uden det første. */
-const curve = (a: Point, b: Point, c: Point, d: Point): Point[] => Array.from({ length: 16 }, (_, i) => {
-  const t = (i + 1) / 16, u = 1 - t;
-  const along = (k: 0 | 1) => u ** 3 * a[k] + 3 * u * u * t * b[k] + 3 * u * t * t * c[k] + t ** 3 * d[k];
-  return [along(0), along(1)];
-});
+/** Et kvadrat om midten med afrundede hjørner. */
+const rounded = (side: number, radius: number): Point[] => [0, 1, 2, 3].flatMap((corner) => Array.from({ length: 9 }, (_, i): Point => {
+  const middle = ((corner + 0.5) * Math.PI) / 2, angle = ((corner + i / 8) * Math.PI) / 2;
+  const at = (along: (a: number) => number) => 14 + Math.sign(along(middle)) * (side / 2 - radius) + along(angle) * radius;
+  return [at(Math.cos), at(Math.sin)];
+}));
 
 /**
- * Kortets symboler, tegnet på 28 x 28: en gravhøj, et hus og et kors. Formen viser, hvad stedet er, og farven perioden.
+ * Kortets symboler, tegnet på 28 x 28: et kvadrat med afrundede hjørner, et hus og et kors. Formen viser, hvad stedet er, og farven perioden.
  * Korsets arme er slanke, for med tykke arme ligner et rødt kors Røde Kors, og med arme, der bliver bredere udad, ligner det Jernkorset.
  */
 const outlines: Record<Register, Point[]> = {
-  monuments: [[0, 21.5], ...curve([0, 21.5], [1.5, 12], [6, 6.5], [11.5, 6.5]), [16.5, 6.5], ...curve([16.5, 6.5], [22, 6.5], [26.5, 12], [28, 21.5])],
-  buildings: [[14, 1], [27.5, 12.5], [24, 12.5], [24, 27], [4, 27], [4, 12.5], [0.5, 12.5]],
+  monuments: rounded(22, 5.5),
+  buildings: [[14, 1], [25, 11.5], [25, 27], [3, 27], [3, 11.5]],
   churches: [[11.2, 0.5], [16.8, 0.5], [16.8, 11.2], [27.5, 11.2], [27.5, 16.8], [16.8, 16.8], [16.8, 27.5], [11.2, 27.5], [11.2, 16.8], [0.5, 16.8], [0.5, 11.2], [11.2, 11.2]],
 };
 export const shapeSize = 28;
