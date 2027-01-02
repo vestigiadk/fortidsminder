@@ -20,18 +20,22 @@ func TestChurches(t *testing.T) {
 		f    Filter
 		want int
 	}{
-		"alle":              {Filter{}, 4},
-		"kun fortidsminder": {Filter{Register: Monuments}, 1},
-		"kun bygninger":     {Filter{Register: Buildings}, 1},
-		"kun kirker":        {Filter{Register: Churches}, 2},
-		"værd at besøge":    {Filter{WorthVisiting: true}, 2},
-		"kommune":           {Filter{Query: "vejle"}, 1},
-		"type i flertal":    {Filter{Query: "rundkirker"}, 1},
-		"historisk tid":     {Filter{Periods: []string{"Historisk tid, uspecificeret"}, Register: Churches}, 2},
+		"alle":                  {Filter{}, 4},
+		"kun fortidsminder":     {Filter{Register: Monuments}, 1},
+		"kun bygninger":         {Filter{Register: Buildings}, 1},
+		"kun kirker":            {Filter{Register: Churches}, 2},
+		"værd at besøge":        {Filter{WorthVisiting: true}, 4},
+		"kirker værd at besøge": {Filter{WorthVisiting: true, Register: Churches}, 2},
+		"kommune":               {Filter{Query: "vejle"}, 1},
+		"type i flertal":        {Filter{Query: "rundkirker"}, 1},
+		"historisk tid":         {Filter{Periods: []string{"Historisk tid, uspecificeret"}, Register: Churches}, 2},
 	} {
 		if ms, total, err := s.Search(t.Context(), c.f, 10, 0); err != nil || total != c.want || c.f.Register == Churches && !ms[0].Church {
 			t.Errorf("%s: fik %d, ventede %d (fejl %v)", name, total, c.want, err)
 		}
+	}
+	if n, err := s.WorthVisiting(t.Context()); err != nil || n != 4 {
+		t.Errorf("fik %d værd at besøge (fejl %v)", n, err)
 	}
 	// Den samme kirke kan stå i flere registre, men må ikke samles i én gruppe.
 	if _, groups, _, err := s.Groups(t.Context(), Filter{}, 10, 0); err != nil || groups != 4 {

@@ -280,7 +280,7 @@ components:
     worthVisiting:
       name: worthVisiting
       in: query
-      description: Kun seværdigheder ifølge registeret, steder med skilt og fredede bygninger, man kan besøge. De vigtigste seværdigheder kommer først i lister.
+      description: Kun seværdigheder ifølge registeret, steder med skilt, fredede bygninger, man kan besøge, og alle kirker. De vigtigste seværdigheder kommer først i lister.
       schema: { type: boolean, default: false }
     register:
       name: register

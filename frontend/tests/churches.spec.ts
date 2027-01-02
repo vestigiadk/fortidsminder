@@ -70,3 +70,8 @@ test("både prikken langt ude og symbolet tæt på kan vælges", async ({ page }
     await page.goto("about:blank");
   }
 });
+
+test("alle kirker er værd at besøge", async ({ page }) => {
+  await start(page, "/?vaerd-at-besoege=1&vis=kirker");
+  await expect(page.getByText("2 kirker på kortet")).toBeVisible();
+});

@@ -547,7 +547,7 @@ export interface components {
         type: string[];
         /** @description Præcis hovedperiode fra /meta. Kan gentages for at få flere perioder. */
         period: string[];
-        /** @description Kun seværdigheder ifølge registeret, steder med skilt og fredede bygninger, man kan besøge. De vigtigste seværdigheder kommer først i lister. */
+        /** @description Kun seværdigheder ifølge registeret, steder med skilt, fredede bygninger, man kan besøge, og alle kirker. De vigtigste seværdigheder kommer først i lister. */
         worthVisiting: boolean;
         /** @description Kun fortidsminder, fredede bygninger eller kirker. Uden den kommer alle med. */
         register: "monuments" | "buildings" | "churches";
@@ -571,7 +571,7 @@ export interface operations {
                 type?: components["parameters"]["type"];
                 /** @description Præcis hovedperiode fra /meta. Kan gentages for at få flere perioder. */
                 period?: components["parameters"]["period"];
-                /** @description Kun seværdigheder ifølge registeret, steder med skilt og fredede bygninger, man kan besøge. De vigtigste seværdigheder kommer først i lister. */
+                /** @description Kun seværdigheder ifølge registeret, steder med skilt, fredede bygninger, man kan besøge, og alle kirker. De vigtigste seværdigheder kommer først i lister. */
                 worthVisiting?: components["parameters"]["worthVisiting"];
                 /** @description Kun fortidsminder, fredede bygninger eller kirker. Uden den kommer alle med. */
                 register?: components["parameters"]["register"];
@@ -610,7 +610,7 @@ export interface operations {
                 type?: components["parameters"]["type"];
                 /** @description Præcis hovedperiode fra /meta. Kan gentages for at få flere perioder. */
                 period?: components["parameters"]["period"];
-                /** @description Kun seværdigheder ifølge registeret, steder med skilt og fredede bygninger, man kan besøge. De vigtigste seværdigheder kommer først i lister. */
+                /** @description Kun seværdigheder ifølge registeret, steder med skilt, fredede bygninger, man kan besøge, og alle kirker. De vigtigste seværdigheder kommer først i lister. */
                 worthVisiting?: components["parameters"]["worthVisiting"];
                 /** @description Kun fortidsminder, fredede bygninger eller kirker. Uden den kommer alle med. */
                 register?: components["parameters"]["register"];
@@ -671,7 +671,7 @@ export interface operations {
                 type?: components["parameters"]["type"];
                 /** @description Præcis hovedperiode fra /meta. Kan gentages for at få flere perioder. */
                 period?: components["parameters"]["period"];
-                /** @description Kun seværdigheder ifølge registeret, steder med skilt og fredede bygninger, man kan besøge. De vigtigste seværdigheder kommer først i lister. */
+                /** @description Kun seværdigheder ifølge registeret, steder med skilt, fredede bygninger, man kan besøge, og alle kirker. De vigtigste seværdigheder kommer først i lister. */
                 worthVisiting?: components["parameters"]["worthVisiting"];
                 /** @description Kun fortidsminder, fredede bygninger eller kirker. Uden den kommer alle med. */
                 register?: components["parameters"]["register"];
