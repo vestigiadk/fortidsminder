@@ -852,10 +852,12 @@ test("beskeder ligger fri af telefonens statuslinje og bundkant", async ({ page 
   test.skip(info.project.name !== "mobil");
   const top = 59, bottom = 34;
   const cdp = await page.context().newCDPSession(page);
-  await cdp.send("Emulation.setSafeAreaInsetsOverride", { insets: { top, bottom } });
   await atPoskaer(page);
   await wait(page);
   await expect(question(page)).toBeVisible();
+  // I en almindelig browser er der ingen sikre kanter, og så flytter beskeden sig ikke.
+  await expect.poll(async () => (await question(page).boundingBox())!.y).toBe(8);
+  await cdp.send("Emulation.setSafeAreaInsetsOverride", { insets: { top, bottom } });
   await expect.poll(async () => (await question(page).boundingBox())!.y).toBeGreaterThanOrEqual(top);
   await question(page).getByRole("button", { name: "Markér som besøgt" }).click();
   const message = page.locator(".MuiSnackbar-root");
