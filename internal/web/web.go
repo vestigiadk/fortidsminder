@@ -166,7 +166,7 @@ func (s *server) monument(w http.ResponseWriter, r *http.Request) {
 		s.page(w, http.StatusOK, frontTitle, siteDescription)
 	case m.Church:
 		s.page(w, http.StatusOK, fmt.Sprintf("%s – %s", m.Name, siteTitle),
-			fmt.Sprintf("%s. %s. Se placeringen på kortet, og find andre steder i nærheden.", m.Type, m.Dating))
+			fmt.Sprintf("%s. Se placeringen på kortet, og find andre steder i nærheden.", m.Type))
 	case m.Visit != "":
 		s.page(w, http.StatusOK, fmt.Sprintf("%s – %s", m.Name, siteTitle),
 			fmt.Sprintf("Fredet bygning. %s. Se placeringen på kortet, og find andre steder i nærheden.", m.Dating))

@@ -2,7 +2,6 @@ package church
 
 import (
 	"slices"
-	"strings"
 	"testing"
 
 	"github.com/vestigiadk/findfortiden/internal/kind"
@@ -27,11 +26,8 @@ func TestList(t *testing.T) {
 		if m.X < 430000 || m.X > 910000 || m.Y < 6020000 || m.Y > 6420000 {
 			t.Errorf("%s ligger uden for Danmark: %f, %f", m.Name, m.X, m.Y)
 		}
-		if p := period.Of(m.Dating); p != period.Middle && p != period.Modern && p != period.Historic {
+		if p := period.Of(m.Dating); p != period.Historic {
 			t.Errorf("%s: %q giver perioden %q", m.Name, m.Dating, p)
-		}
-		if m.Dating != "Byggeår ukendt" && !strings.HasPrefix(m.Dating, "Formentlig ") {
-			t.Errorf("%s: %q lyder for sikker", m.Name, m.Dating)
 		}
 		for _, a := range m.Articles {
 			if other, ok := articles[a.URL]; ok {
@@ -49,13 +45,12 @@ func TestChurch(t *testing.T) {
 		t.Fatal("Bjernede Kirke mangler")
 	}
 	m := all[i]
-	if m.ID != 1_500_175_647 || m.Name != "Bjernede Kirke" || m.Type != "Rundkirke" || m.Dating != "Formentlig 1100-tallet" || m.Church.Municipality != "Sorø" {
+	if m.ID != 1_500_175_647 || m.Name != "Bjernede Kirke" || m.Type != "Rundkirke" || m.Church.Municipality != "Sorø" {
 		t.Errorf("fik %+v %+v", m, m.Church)
 	}
 	want := []wfs.Article{
 		{Title: "Bjernede Kirke", URL: "https://danmarkskirker.natmus.dk/Home/GetChurch/15098"},
 		{Title: "Bjernede Kirke", URL: "https://lex.dk/Bjernede_Kirke"},
-		{Title: "Bjernede Kirke", URL: "https://da.wikipedia.org/wiki/Bjernede_Kirke"},
 	}
 	if !slices.Equal(m.Articles, want) {
 		t.Errorf("fik %v", m.Articles)
