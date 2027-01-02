@@ -86,7 +86,7 @@ export async function mockApi(page: Page, extra: Monument[] = []) {
     const [w, s, e, n] = (p.get("bbox") ?? "-180,-90,180,90").split(",").map(Number) as [number, number, number, number];
     const hits = all.filter((m) =>
       words.every((x) => `${m.name} ${m.type}`.toLowerCase().includes(x)) && (!p.has("type") || p.getAll("type").some((t) => t === m.type || t === groupOf[m.type])) &&
-      (p.get("worthVisiting") !== "true" || m.attraction || m.sign || m.visit === "inside") && (!p.has("register") || (m.church ? "churches" : m.visit ? "buildings" : "monuments") === p.get("register")) && (!p.has("period") || p.getAll("period").includes(m.period)) && m.lon >= w && m.lon <= e && m.lat >= s && m.lat <= n && (!p.has("group") || (memberOf[m.id] ?? m.id) === Number(p.get("group"))));
+      (p.get("worthVisiting") !== "true" || m.attraction || m.sign || m.visit === "inside" || m.church) && (!p.has("register") || (m.church ? "churches" : m.visit ? "buildings" : "monuments") === p.get("register")) && (!p.has("period") || p.getAll("period").includes(m.period)) && m.lon >= w && m.lon <= e && m.lat >= s && m.lat <= n && (!p.has("group") || (memberOf[m.id] ?? m.id) === Number(p.get("group"))));
     if (url.pathname.endsWith("/meta"))
       return route.fulfill({ json: { total: all.length, updatedAt: "2026-12-29T12:00:00Z", types: count(extra.some((m) => m.visit || m.church) ? all : monuments, "type").map((t) => ({ ...t, group: groupOf[t.name] ?? "Andet" })), periods: count(monuments, "period"), worthVisiting: monuments.filter((m) => m.attraction || m.sign).length, mapLayers: true, accounts: false } satisfies components["schemas"]["Meta"] });
     if (url.pathname.endsWith(".geojson"))

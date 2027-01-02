@@ -57,7 +57,7 @@ export function About({ onBack }: { onBack: () => void }) {
       </Section>}
       <Section title="Værd at besøge">
         <Typography>
-          Filteret viser de fortidsminder, som Slots- og Kulturstyrelsens register udpeger som verdensarv, national eller lokal seværdighed, og dem, der har et skilt på stedet. Fredede bygninger er med, når man kan besøge dem. Vi har selv tilføjet de fem vikingeborge og de to høje i Jelling som verdensarv, fordi registeret mangler dem. Skiltet er med, fordi det gør det lettere at forstå, hvad man ser. Fortidsminderne er tegnet lidt større på kortet. Registeret er ikke fuldstændigt, og mange andre fortidsminder er også et besøg værd.
+          Filteret viser de fortidsminder, som Slots- og Kulturstyrelsens register udpeger som verdensarv, national eller lokal seværdighed, og dem, der har et skilt på stedet. Fredede bygninger er med, når man kan besøge dem, og det er alle kirker også. Vi har selv tilføjet de fem vikingeborge og de to høje i Jelling som verdensarv, fordi registeret mangler dem. Skiltet er med, fordi det gør det lettere at forstå, hvad man ser. Fortidsminderne er tegnet lidt større på kortet. Registeret er ikke fuldstændigt, og mange andre fortidsminder er også et besøg værd.
         </Typography>
       </Section>
       <Section title="Gemt og besøgt">

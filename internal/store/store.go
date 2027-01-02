@@ -196,7 +196,7 @@ type Filter struct {
 	NotOther []string
 	Periods  []string
 	BBox     *BBox
-	// WorthVisiting vælger seværdigheder og steder med skilt.
+	// WorthVisiting vælger seværdigheder, steder med skilt, bygninger, man kan besøge, og alle kirker.
 	WorthVisiting bool
 	// Group vælger fortidsminderne i én gruppe.
 	Group int
@@ -256,8 +256,8 @@ const groupOf = `COALESCE(m.group_id, m.id)`
 // rank sætter de vigtigste seværdigheder først.
 const rank = `array_position(ARRAY['world', 'national', 'local', ''], m.attraction::text)`
 
-// worthVisiting er seværdigheder, steder med skilt og fredede bygninger, man kan komme ind i.
-const worthVisiting = `(m.attraction <> '' OR m.sign OR m.visit = 'inside')`
+// worthVisiting er seværdigheder, steder med skilt, fredede bygninger, man kan komme ind i, og alle kirker.
+const worthVisiting = `(m.attraction <> '' OR m.sign OR m.visit = 'inside' OR m.church IS NOT NULL)`
 
 // monuments bruges i stedet for tabellen, når en forespørgsel nævner kolonner, som
 // først kommer ved næste import. Mangler en af dem i tabellen, finder PostgreSQL
