@@ -752,6 +752,7 @@ test("et fortidsminde kan gemmes og mærkes som besøgt, og det huskes", async (
   await expect(page).toHaveURL(/mine=gemt.*#14\.0\/56\.2/);
   await expect(page.getByText("1 gemt sted", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Besøgt 1" }).click();
+  await page.getByRole("menuitemradio", { name: "Kun besøgte" }).click();
   await expect(page.getByText("2 gemte eller besøgte steder")).toBeVisible();
   const rows = page.getByRole("main").getByRole("listitem");
   await expect(rows).toHaveCount(2);
@@ -788,13 +789,22 @@ test("besøgte steder kan vises alene, skjules og vises igen", async ({ page }) 
   await marks(page, [3, 5], [5, 8]);
   const { seen } = await start(page, "/?mine=besoegt#6/56/10.5", neighbours); // Alle steder er på kortet.
   await expand(page);
-  const visited = page.getByRole("button", { name: /^(Besøgt \d|Ikke besøgt)/ });
+  const button = (name: string) => page.getByRole("button", { name, exact: true });
+  const choice = (name: string) => page.getByRole("menuitemradio", { name });
   const rows = page.getByRole("main").getByRole("listitem");
   await expect(rows).toHaveCount(2);
   const before = seen.length;
-  await visited.click();
+  // Menuen viser alle tre muligheder, og hvad der er valgt. Et tryk på knappen ændrer ikke noget i sig selv.
+  await button("Kun besøgte").click();
+  await expect(page.getByRole("menuitemradio")).toHaveText(["Alle steder", "Kun besøgte", "Skjul besøgte"]);
+  await expect(choice("Kun besøgte")).toHaveAttribute("aria-checked", "true");
+  await accessible(page, "region"); // En åben menu ligger uden for sidens områder.
+  await page.keyboard.press("Escape");
+  await expect(rows).toHaveCount(2);
+  await button("Kun besøgte").click();
+  await choice("Skjul besøgte").click();
   await expect(page).toHaveURL(/skjul=besoegt/);
-  await expect(visited).toHaveText("Ikke besøgt");
+  await expect(button("Besøgte skjult")).toBeVisible();
   await expect(page.getByText("7 steder på kortet")).toBeVisible();
   await expect(rows.getByText("Kalø")).toHaveCount(0);
   await expect(rows.first()).toContainText("Barkær"); // Samme rækkefølge som fra serveren.
@@ -809,10 +819,12 @@ test("besøgte steder kan vises alene, skjules og vises igen", async ({ page }) 
   await expect(page.getByText("1 gemt sted", { exact: true })).toBeVisible();
   await expect(rows).toHaveCount(1);
   await expect(rows).toContainText("Poskær Stenhus");
-  await visited.click();
+  await button("Besøgte skjult").click();
+  await choice("Alle steder").click();
   await expect(page).not.toHaveURL(/skjul=/);
-  await expect(visited).toHaveAttribute("aria-pressed", "false");
-  await visited.click();
+  await button("Besøgt 2").click();
+  await expect(choice("Alle steder")).toHaveAttribute("aria-checked", "true");
+  await choice("Kun besøgte").click();
   await expect(page).toHaveURL(/mine=gemt&mine=besoegt/);
 });
 

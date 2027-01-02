@@ -2,7 +2,7 @@ import { Autocomplete, Box, Button, IconButton, InputAdornment, InputBase, Typog
 import { GpsFixIcon, MagnifyingGlassIcon, MapPinAreaIcon, XIcon } from "@phosphor-icons/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { type Filters, type Place, type TypeCount, usePlaces } from "../api/client";
-import { mineLabels, unvisitedLabel } from "../mine";
+import { filterLabels, unvisitedLabel } from "../mine";
 import { labelOf, periodOf } from "../periods";
 import { registerLabels, TypePicker } from "./TypePicker";
 import { worthLabel } from "./Worth";
@@ -85,7 +85,7 @@ export function FilterBar({ filters, types, near, locating, onChange, onNear }: 
 /** De valgte filtre, som kan fjernes enkeltvis. På én linje ruller de sidelæns. Med brief er de, der også har en knap, ikke med. */
 export function FilterTags({ filters, oneLine = false, brief = false, onChange }: { filters: Filters; oneLine?: boolean; brief?: boolean; onChange: (change: Partial<Filters>) => void }) {
   const tags = [
-    ...(brief ? [] : filters.mine).map((k) => ({ key: k, label: mineLabels[k], color: undefined, change: { mine: filters.mine.filter((x) => x !== k) } })),
+    ...(brief ? [] : filters.mine).map((k) => ({ key: k, label: filterLabels[k], color: undefined, change: { mine: filters.mine.filter((x) => x !== k) } })),
     ...(filters.unvisited && !brief ? [{ key: "unvisited", label: unvisitedLabel, color: undefined, change: { unvisited: false } }] : []),
     ...(filters.worth && !brief ? [{ key: "worth", label: worthLabel, color: undefined, change: { worth: false } }] : []),
     ...(filters.only ? [{ key: "only", label: registerLabels[filters.only], color: undefined, change: { only: undefined } }] : []),

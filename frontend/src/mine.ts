@@ -17,7 +17,9 @@ type State = Mine & {
 
 export const mineKinds: MineKind[] = ["gemt", "besoegt"];
 export const mineLabels: Record<MineKind, string> = { gemt: "Gemt", besoegt: "Besøgt" };
-export const unvisitedLabel = "Ikke besøgt";
+/** Ved filtrene handler det om flere steder. */
+export const filterLabels: Record<MineKind, string> = { gemt: "Gemt", besoegt: "Kun besøgte" };
+export const unvisitedLabel = "Besøgte skjult";
 
 const key = "mine-fortidsminder";
 const empty: State = { gemt: {}, besoegt: {}, udestaar: {} };
