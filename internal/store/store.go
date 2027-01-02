@@ -257,6 +257,7 @@ const groupOf = `COALESCE(m.group_id, m.id)`
 const rank = `array_position(ARRAY['world', 'national', 'local', ''], m.attraction::text)`
 
 // worthVisiting er seværdigheder, steder med skilt, fredede bygninger, man kan komme ind i, og alle kirker.
+// Kortet filtrerer selv efter samme regel i usePoints i frontend/src/api/client.ts.
 const worthVisiting = `(m.attraction <> '' OR m.sign OR m.visit = 'inside' OR m.church IS NOT NULL)`
 
 // monuments bruges i stedet for tabellen, når en forespørgsel nævner kolonner, som

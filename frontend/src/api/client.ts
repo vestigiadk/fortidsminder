@@ -35,7 +35,7 @@ export const noFilters: Filters = { q: "", types: [], periods: [], worth: false,
 
 /**
  * Kortets punkter. Serveren søger kun på fritekst. Resten filtreres her,
- * så kortet skifter med det samme.
+ * så kortet skifter med det samme. Reglen for »Værd at besøge« skal svare til worthVisiting i internal/store/store.go.
  */
 export function usePoints({ q, types, periods, worth, mine, unvisited, only }: Filters) {
   const marks = useMine();
@@ -56,7 +56,7 @@ export function usePoints({ q, types, periods, worth, mine, unvisited, only }: F
     return {
       ...all,
       features: all.features.filter(({ id, properties: p }) =>
-        (!marked || ((!mine.length || mine.some((kind) => marked[kind][id])) && !(unvisited && marked.besoegt[id]))) && (!worth || p.attraction || p.sign || p.visit === "inside") && (!only || registerOf(p) === only) && (!wantedTypes.size || wantedTypes.has(p.type)) && (!wantedPeriods.size || wantedPeriods.has(p.period))),
+        (!marked || ((!mine.length || mine.some((kind) => marked[kind][id])) && !(unvisited && marked.besoegt[id]))) && (!worth || p.attraction || p.sign || p.visit === "inside" || p.church) && (!only || registerOf(p) === only) && (!wantedTypes.size || wantedTypes.has(p.type)) && (!wantedPeriods.size || wantedPeriods.has(p.period))),
     };
   }, [all, meta, types, periods, worth, mine, unvisited, marked, only]);
   const needsMeta = types.length > 0 && !meta;

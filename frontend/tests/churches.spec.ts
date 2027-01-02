@@ -75,3 +75,13 @@ test("alle kirker er værd at besøge", async ({ page }) => {
   await start(page, "/?vaerd-at-besoege=1&vis=kirker");
   await expect(page.getByText("2 kirker på kortet")).toBeVisible();
 });
+
+test("kirkerne er også på kortet, når man vælger »Værd at besøge«", async ({ page }) => {
+  await start(page, "/?vaerd-at-besoege=1#16/56.34/10.46");
+  await expect(page.getByText("1 sted på kortet")).toBeVisible();
+  const box = (await page.locator("canvas.maplibregl-canvas").boundingBox())!;
+  await expect(async () => {
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await expect(page).toHaveURL(/fortidsminde\/1500000001/, { timeout: 1000 });
+  }).toPass({ timeout: 15000 });
+});
